@@ -7931,7 +7931,8 @@
     "2026-12-10": 92554.23,
     "2026-12-11": 90732.45,
     "2026-12-12": 89584.05,
-    "2026-12-15": 88735.7
+    "2026-12-15": 88735.7,
+    "2026-12-16": 88735.7
   },
   "inception_date": "2026-07-09",
   "log": [
@@ -17510,6 +17511,16 @@
         "SPY regime: BULL (longs only)",
         "Portfolio: $88,736  |  Cash: $1,108  |  Open: 51  |  Exits: 3  |  Entries: 14"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "run_at": "2026-12-16 06:57 UTC",
+      "entries": [],
+      "exits": [],
+      "notes": [
+        "SPY regime: BULL (longs only)",
+        "Portfolio: $88,736  |  Cash: $1,108  |  Open: 51  |  Exits: 0  |  Entries: 0"
+      ]
     }
   ],
   "last_scan": [
@@ -17696,13 +17707,6 @@
       "status": "below SMA200"
     },
     {
-      "ticker": "CHD",
-      "rsi2": 1.4,
-      "close": 110.07,
-      "sma200": 99.29,
-      "status": "LONG signal"
-    },
-    {
       "ticker": "GOOGL",
       "rsi2": 1.6,
       "close": 266.59,
@@ -17787,11 +17791,18 @@
       "status": "below SMA200"
     },
     {
-      "ticker": "HST",
-      "rsi2": 2.1,
-      "close": 24.48,
-      "sma200": 22.35,
-      "status": "LONG signal"
+      "ticker": "FANG",
+      "rsi2": 2.3,
+      "close": 165.83,
+      "sma200": 190.12,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "DOV",
+      "rsi2": 2.3,
+      "close": 191.23,
+      "sma200": 206.85,
+      "status": "below SMA200"
     }
   ]
 }
