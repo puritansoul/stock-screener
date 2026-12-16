@@ -5506,7 +5506,8 @@
     "2026-12-10": 94724.36,
     "2026-12-11": 93114.53,
     "2026-12-12": 92016.09,
-    "2026-12-15": 91062.82
+    "2026-12-15": 91062.82,
+    "2026-12-16": 91062.82
   },
   "inception_date": "2026-07-22",
   "log": [
@@ -12632,6 +12633,18 @@
         "SKIP FDS: earnings within 3d",
         "Portfolio: $91,063  |  Cash: $2,289  |  Open: 43  |  Exits: 3  |  Entries: 12"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "run_at": "2026-12-16 06:59 UTC",
+      "entries": [],
+      "exits": [],
+      "notes": [
+        "SPY regime: BULL (longs only)",
+        "VIX: 24.6  (entries allowed)",
+        "SKIP FDS: earnings within 3d",
+        "Portfolio: $91,063  |  Cash: $2,289  |  Open: 43  |  Exits: 0  |  Entries: 0"
+      ]
     }
   ],
   "last_scan": [
@@ -12839,13 +12852,6 @@
       "status": "below SMA200"
     },
     {
-      "ticker": "CHD",
-      "rsi2": 1.4,
-      "close": 110.07,
-      "sma200": 99.29,
-      "status": "LONG signal"
-    },
-    {
       "ticker": "GOOGL",
       "rsi2": 1.6,
       "close": 266.59,
@@ -12913,6 +12919,13 @@
       "rsi2": 2.0,
       "close": 39.61,
       "sma200": 40.13,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "APO",
+      "rsi2": 2.0,
+      "close": 106.49,
+      "sma200": 120.98,
       "status": "below SMA200"
     }
   ]
