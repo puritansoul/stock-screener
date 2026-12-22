@@ -1,5 +1,5 @@
 {
-  "capital": 63104.42,
+  "capital": 43971.03,
   "open_positions": [
     {
       "ticker": "BALL",
@@ -62,16 +62,6 @@
       "rsi2_entry": 4.88
     },
     {
-      "ticker": "ERIE",
-      "side": "long",
-      "entry_date": "2026-12-16",
-      "entry_price": 251.85,
-      "shares": 3,
-      "stop": 232.3917,
-      "cost": 755.55,
-      "rsi2_entry": 0.22
-    },
-    {
       "ticker": "GILD",
       "side": "long",
       "entry_date": "2026-12-16",
@@ -80,16 +70,6 @@
       "stop": 138.5125,
       "cost": 772.15,
       "rsi2_entry": 0.28
-    },
-    {
-      "ticker": "DUK",
-      "side": "long",
-      "entry_date": "2026-12-16",
-      "entry_price": 125.39,
-      "shares": 4,
-      "stop": 119.8222,
-      "cost": 501.56,
-      "rsi2_entry": 0.4
     },
     {
       "ticker": "BF-B",
@@ -152,16 +132,6 @@
       "rsi2_entry": 3.13
     },
     {
-      "ticker": "FOX",
-      "side": "long",
-      "entry_date": "2026-12-17",
-      "entry_price": 61.59,
-      "shares": 6,
-      "stop": 57.7506,
-      "cost": 369.54,
-      "rsi2_entry": 4.12
-    },
-    {
       "ticker": "AWK",
       "side": "long",
       "entry_date": "2026-12-17",
@@ -182,16 +152,6 @@
       "rsi2_entry": 1.87
     },
     {
-      "ticker": "FOXA",
-      "side": "long",
-      "entry_date": "2026-12-18",
-      "entry_price": 68.48,
-      "shares": 52,
-      "stop": 64.9974,
-      "cost": 3560.96,
-      "rsi2_entry": 1.94
-    },
-    {
       "ticker": "CMG",
       "side": "long",
       "entry_date": "2026-12-18",
@@ -210,6 +170,26 @@
       "stop": 180.5763,
       "cost": 2257.44,
       "rsi2_entry": 3.6
+    },
+    {
+      "ticker": "HAS",
+      "side": "long",
+      "entry_date": "2026-12-22",
+      "entry_price": 105.07,
+      "shares": 130,
+      "stop": 95.3952,
+      "cost": 13659.1,
+      "rsi2_entry": 2.72
+    },
+    {
+      "ticker": "CLX",
+      "side": "long",
+      "entry_date": "2026-12-22",
+      "entry_price": 104.45,
+      "shares": 104,
+      "stop": 97.6787,
+      "cost": 10862.8,
+      "rsi2_entry": 4.37
     }
   ],
   "closed_positions": [
@@ -8318,6 +8298,62 @@
       "exit_price": 176.30999755859375,
       "pnl": 2.72,
       "exit_reason": "RSI(2) reverted (75.6)"
+    },
+    {
+      "ticker": "ERIE",
+      "side": "long",
+      "entry_date": "2026-12-16",
+      "entry_price": 251.85,
+      "shares": 3,
+      "stop": 232.3917,
+      "cost": 755.55,
+      "rsi2_entry": 0.22,
+      "exit_date": "2026-12-22",
+      "exit_price": 256.54998779296875,
+      "pnl": 14.1,
+      "exit_reason": "RSI(2) reverted (74.4)"
+    },
+    {
+      "ticker": "DUK",
+      "side": "long",
+      "entry_date": "2026-12-16",
+      "entry_price": 125.39,
+      "shares": 4,
+      "stop": 119.8222,
+      "cost": 501.56,
+      "rsi2_entry": 0.4,
+      "exit_date": "2026-12-22",
+      "exit_price": 125.63999938964844,
+      "pnl": 1.0,
+      "exit_reason": "RSI(2) reverted (65.5)"
+    },
+    {
+      "ticker": "FOX",
+      "side": "long",
+      "entry_date": "2026-12-17",
+      "entry_price": 61.59,
+      "shares": 6,
+      "stop": 57.7506,
+      "cost": 369.54,
+      "rsi2_entry": 4.12,
+      "exit_date": "2026-12-22",
+      "exit_price": 64.12999725341797,
+      "pnl": 15.24,
+      "exit_reason": "RSI(2) reverted (92.2)"
+    },
+    {
+      "ticker": "FOXA",
+      "side": "long",
+      "entry_date": "2026-12-18",
+      "entry_price": 68.48,
+      "shares": 52,
+      "stop": 64.9974,
+      "cost": 3560.96,
+      "rsi2_entry": 1.94,
+      "exit_date": "2026-12-22",
+      "exit_price": 71.76000213623047,
+      "pnl": 170.56,
+      "exit_reason": "RSI(2) reverted (92.8)"
     }
   ],
   "nav_history": {
@@ -8433,7 +8469,8 @@
     "2026-12-16": 87232.09,
     "2026-12-17": 87532.66,
     "2026-12-18": 88281.05,
-    "2026-12-21": 89249.72
+    "2026-12-21": 89249.72,
+    "2026-12-22": 89439.94
   },
   "inception_date": "2026-07-09",
   "log": [
@@ -18657,287 +18694,341 @@
         "SPY regime: BULL (longs only)",
         "Portfolio: $89,250  |  Cash: $63,104  |  Open: 21  |  Exits: 32  |  Entries: 0"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "run_at": "2026-12-22 20:23 UTC",
+      "entries": [
+        {
+          "ticker": "HAS",
+          "side": "long",
+          "price": 105.07,
+          "shares": 130,
+          "stop": 95.4
+        },
+        {
+          "ticker": "CLX",
+          "side": "long",
+          "price": 104.45,
+          "shares": 104,
+          "stop": 97.68
+        }
+      ],
+      "exits": [
+        {
+          "ticker": "ERIE",
+          "side": "long",
+          "exit_price": 256.54998779296875,
+          "pnl": 14.1,
+          "reason": "RSI(2) reverted (74.4)"
+        },
+        {
+          "ticker": "DUK",
+          "side": "long",
+          "exit_price": 125.63999938964844,
+          "pnl": 1.0,
+          "reason": "RSI(2) reverted (65.5)"
+        },
+        {
+          "ticker": "FOX",
+          "side": "long",
+          "exit_price": 64.12999725341797,
+          "pnl": 15.24,
+          "reason": "RSI(2) reverted (92.2)"
+        },
+        {
+          "ticker": "FOXA",
+          "side": "long",
+          "exit_price": 71.76000213623047,
+          "pnl": 170.56,
+          "reason": "RSI(2) reverted (92.8)"
+        }
+      ],
+      "notes": [
+        "SPY regime: BULL (longs only)",
+        "Portfolio: $89,440  |  Cash: $43,971  |  Open: 19  |  Exits: 4  |  Entries: 2"
+      ]
     }
   ],
   "last_scan": [
     {
-      "ticker": "GL",
-      "rsi2": 0.1,
-      "close": 138.4,
-      "sma200": 161.28,
-      "status": "below SMA200"
-    },
-    {
       "ticker": "LEN",
-      "rsi2": 0.5,
-      "close": 64.02,
-      "sma200": 84.87,
+      "rsi2": 0.4,
+      "close": 62.88,
+      "sma200": 84.68,
       "status": "below SMA200"
-    },
-    {
-      "ticker": "JBL",
-      "rsi2": 99.4,
-      "close": 312.96,
-      "sma200": 307.01,
-      "status": "above SMA200"
     },
     {
       "ticker": "ANET",
-      "rsi2": 99.2,
-      "close": 226.2,
-      "sma200": 173.94,
+      "rsi2": 99.5,
+      "close": 230.67,
+      "sma200": 174.43,
       "status": "above SMA200"
     },
     {
       "ticker": "AVGO",
-      "rsi2": 99.0,
-      "close": 391.05,
-      "sma200": 367.51,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "AMT",
-      "rsi2": 98.7,
-      "close": 198.26,
-      "sma200": 176.22,
+      "rsi2": 99.5,
+      "close": 399.79,
+      "sma200": 367.2,
       "status": "above SMA200"
     },
     {
       "ticker": "DHI",
-      "rsi2": 1.3,
-      "close": 130.6,
-      "sma200": 145.02,
+      "rsi2": 0.5,
+      "close": 128.23,
+      "sma200": 144.93,
       "status": "below SMA200"
     },
     {
-      "ticker": "CCI",
-      "rsi2": 98.6,
-      "close": 90.03,
-      "sma200": 80.02,
+      "ticker": "AMT",
+      "rsi2": 99.1,
+      "close": 199.07,
+      "sma200": 176.3,
       "status": "above SMA200"
-    },
-    {
-      "ticker": "ECHO",
-      "rsi2": 98.6,
-      "close": 102.04,
-      "sma200": 103.26,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "FLEX",
-      "rsi2": 98.6,
-      "close": 88.81,
-      "sma200": 104.96,
-      "status": "below SMA200"
     },
     {
       "ticker": "P",
-      "rsi2": 98.5,
-      "close": 133.66,
-      "sma200": 91.95,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "AKAM",
-      "rsi2": 98.4,
-      "close": 119.17,
-      "sma200": 112.04,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "CSCO",
-      "rsi2": 98.4,
-      "close": 130.97,
-      "sma200": 105.09,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "AXON",
-      "rsi2": 98.2,
-      "close": 440.81,
-      "sma200": 452.91,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "COHR",
-      "rsi2": 98.1,
-      "close": 293.34,
-      "sma200": 296.51,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "APP",
-      "rsi2": 97.8,
-      "close": 491.71,
-      "sma200": 403.94,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "KEYS",
-      "rsi2": 97.8,
-      "close": 332.78,
-      "sma200": 325.02,
+      "rsi2": 99.0,
+      "close": 137.17,
+      "sma200": 92.33,
       "status": "above SMA200"
     },
     {
       "ticker": "CEG",
-      "rsi2": 97.7,
-      "close": 273.67,
-      "sma200": 272.43,
+      "rsi2": 98.7,
+      "close": 280.73,
+      "sma200": 272.25,
       "status": "above SMA200"
     },
     {
-      "ticker": "GEV",
-      "rsi2": 97.7,
-      "close": 817.66,
-      "sma200": 943.81,
+      "ticker": "ECHO",
+      "rsi2": 98.7,
+      "close": 102.12,
+      "sma200": 103.24,
       "status": "below SMA200"
     },
     {
-      "ticker": "FFIV",
-      "rsi2": 97.5,
-      "close": 453.9,
-      "sma200": 376.26,
+      "ticker": "AXON",
+      "rsi2": 98.6,
+      "close": 445.76,
+      "sma200": 452.27,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "CSCO",
+      "rsi2": 98.6,
+      "close": 131.5,
+      "sma200": 105.36,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "AKAM",
+      "rsi2": 98.5,
+      "close": 119.34,
+      "sma200": 112.13,
       "status": "above SMA200"
     },
     {
       "ticker": "ILMN",
-      "rsi2": 97.3,
-      "close": 233.47,
-      "sma200": 189.58,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "BE",
-      "rsi2": 97.2,
-      "close": 212.87,
-      "sma200": 227.26,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "EME",
-      "rsi2": 97.1,
-      "close": 687.22,
-      "sma200": 765.13,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "AMD",
-      "rsi2": 97.0,
-      "close": 512.84,
-      "sma200": 452.35,
+      "rsi2": 98.5,
+      "close": 237.82,
+      "sma200": 190.14,
       "status": "above SMA200"
     },
     {
       "ticker": "FTNT",
-      "rsi2": 96.9,
-      "close": 189.82,
-      "sma200": 139.51,
+      "rsi2": 98.2,
+      "close": 195.13,
+      "sma200": 140.06,
       "status": "above SMA200"
     },
     {
-      "ticker": "GNRC",
-      "rsi2": 96.9,
-      "close": 232.65,
-      "sma200": 219.81,
+      "ticker": "APP",
+      "rsi2": 98.1,
+      "close": 496.16,
+      "sma200": 403.91,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "IQV",
+      "rsi2": 98.1,
+      "close": 272.0,
+      "sma200": 220.8,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "GEV",
+      "rsi2": 98.0,
+      "close": 822.17,
+      "sma200": 943.98,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "F",
+      "rsi2": 97.8,
+      "close": 12.5,
+      "sma200": 12.79,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "EME",
+      "rsi2": 97.7,
+      "close": 690.3,
+      "sma200": 765.05,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "GM",
+      "rsi2": 97.6,
+      "close": 91.43,
+      "sma200": 80.88,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "HAS",
+      "rsi2": 2.7,
+      "close": 105.07,
+      "sma200": 94.98,
+      "status": "LONG signal"
+    },
+    {
+      "ticker": "AMZN",
+      "rsi2": 97.2,
+      "close": 269.62,
+      "sma200": 249.99,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "CAT",
+      "rsi2": 97.0,
+      "close": 581.44,
+      "sma200": 782.95,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "HUM",
+      "rsi2": 97.0,
+      "close": 439.91,
+      "sma200": 345.5,
       "status": "above SMA200"
     },
     {
       "ticker": "IRM",
-      "rsi2": 96.8,
-      "close": 112.06,
-      "sma200": 114.62,
+      "rsi2": 97.0,
+      "close": 112.17,
+      "sma200": 114.67,
       "status": "below SMA200"
     },
     {
-      "ticker": "T",
+      "ticker": "KMI",
+      "rsi2": 97.0,
+      "close": 33.1,
+      "sma200": 31.74,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "CRWD",
+      "rsi2": 96.8,
+      "close": 256.12,
+      "sma200": 190.0,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "CRL",
       "rsi2": 96.7,
-      "close": 23.62,
-      "sma200": 23.88,
+      "close": 350.07,
+      "sma200": 247.81,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "HPQ",
+      "rsi2": 96.7,
+      "close": 31.09,
+      "sma200": 25.85,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "GOOGL",
+      "rsi2": 96.5,
+      "close": 290.16,
+      "sma200": 333.7,
       "status": "below SMA200"
     },
     {
       "ticker": "FIX",
       "rsi2": 96.5,
-      "close": 1217.38,
-      "sma200": 1580.33,
+      "close": 1217.41,
+      "sma200": 1580.03,
       "status": "below SMA200"
     },
     {
-      "ticker": "CRWD",
-      "rsi2": 96.5,
-      "close": 255.14,
-      "sma200": 189.26,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "CDW",
+      "ticker": "GOOG",
       "rsi2": 96.4,
-      "close": 186.1,
-      "sma200": 139.26,
+      "close": 285.87,
+      "sma200": 331.18,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "ISRG",
+      "rsi2": 96.2,
+      "close": 429.9,
+      "sma200": 419.82,
       "status": "above SMA200"
     },
     {
-      "ticker": "CCL",
-      "rsi2": 96.3,
-      "close": 31.25,
-      "sma200": 26.59,
+      "ticker": "CAH",
+      "rsi2": 96.1,
+      "close": 270.18,
+      "sma200": 230.67,
       "status": "above SMA200"
     },
     {
-      "ticker": "CPAY",
-      "rsi2": 95.5,
-      "close": 471.49,
-      "sma200": 375.91,
-      "status": "above SMA200"
+      "ticker": "FIS",
+      "rsi2": 96.1,
+      "close": 24.55,
+      "sma200": 38.01,
+      "status": "below SMA200"
     },
     {
       "ticker": "HPE",
-      "rsi2": 95.4,
-      "close": 48.32,
-      "sma200": 44.63,
+      "rsi2": 95.7,
+      "close": 48.46,
+      "sma200": 44.76,
       "status": "above SMA200"
     },
     {
-      "ticker": "DRI",
-      "rsi2": 95.3,
-      "close": 245.37,
-      "sma200": 207.74,
+      "ticker": "CLX",
+      "rsi2": 4.4,
+      "close": 104.45,
+      "sma200": 95.95,
+      "status": "LONG signal"
+    },
+    {
+      "ticker": "BAC",
+      "rsi2": 95.4,
+      "close": 46.9,
+      "sma200": 53.59,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "CVNA",
+      "rsi2": 95.4,
+      "close": 81.05,
+      "sma200": 68.52,
       "status": "above SMA200"
     },
     {
       "ticker": "EQIX",
-      "rsi2": 95.1,
-      "close": 1054.31,
-      "sma200": 1025.98,
+      "rsi2": 95.4,
+      "close": 1055.02,
+      "sma200": 1026.63,
       "status": "above SMA200"
     },
     {
-      "ticker": "CHTR",
-      "rsi2": 94.9,
-      "close": 183.91,
-      "sma200": 152.8,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "IQV",
-      "rsi2": 94.9,
-      "close": 268.91,
-      "sma200": 220.31,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "DLR",
-      "rsi2": 94.5,
-      "close": 172.85,
-      "sma200": 180.83,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "CDNS",
-      "rsi2": 94.4,
-      "close": 324.33,
-      "sma200": 329.5,
+      "ticker": "DDOG",
+      "rsi2": 95.2,
+      "close": 204.14,
+      "sma200": 208.88,
       "status": "below SMA200"
     }
   ]
