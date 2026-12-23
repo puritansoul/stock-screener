@@ -8470,7 +8470,8 @@
     "2026-12-17": 87532.66,
     "2026-12-18": 88281.05,
     "2026-12-21": 89249.72,
-    "2026-12-22": 89439.94
+    "2026-12-22": 89439.94,
+    "2026-12-23": 89439.94
   },
   "inception_date": "2026-07-09",
   "log": [
@@ -18748,6 +18749,16 @@
         "SPY regime: BULL (longs only)",
         "Portfolio: $89,440  |  Cash: $43,971  |  Open: 19  |  Exits: 4  |  Entries: 2"
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "run_at": "2026-12-23 19:55 UTC",
+      "entries": [],
+      "exits": [],
+      "notes": [
+        "SPY regime: BULL (longs only)",
+        "Portfolio: $89,440  |  Cash: $43,971  |  Open: 19  |  Exits: 0  |  Entries: 0"
+      ]
     }
   ],
   "last_scan": [
@@ -18885,13 +18896,6 @@
       "status": "above SMA200"
     },
     {
-      "ticker": "HAS",
-      "rsi2": 2.7,
-      "close": 105.07,
-      "sma200": 94.98,
-      "status": "LONG signal"
-    },
-    {
       "ticker": "AMZN",
       "rsi2": 97.2,
       "close": 269.62,
@@ -18997,13 +19001,6 @@
       "status": "above SMA200"
     },
     {
-      "ticker": "CLX",
-      "rsi2": 4.4,
-      "close": 104.45,
-      "sma200": 95.95,
-      "status": "LONG signal"
-    },
-    {
       "ticker": "BAC",
       "rsi2": 95.4,
       "close": 46.9,
@@ -19030,6 +19027,20 @@
       "close": 204.14,
       "sma200": 208.88,
       "status": "below SMA200"
+    },
+    {
+      "ticker": "BA",
+      "rsi2": 95.1,
+      "close": 161.18,
+      "sma200": 204.34,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "CNC",
+      "rsi2": 95.0,
+      "close": 64.15,
+      "sma200": 59.39,
+      "status": "above SMA200"
     }
   ]
 }
