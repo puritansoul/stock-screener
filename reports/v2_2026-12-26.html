@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factor Screener v2.0 — 2026-12-26</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body   { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+              margin: 0; padding: 16px 20px; color: #222; background:#f0f2f5; }
+    h1     { color: #1a237e; margin-bottom:4px; font-size:22px; }
+    h2     { color: #1a237e; font-size:16px; margin:0 0 10px 0; }
+    table  { border-collapse: collapse; width: 100%; font-size:13px; }
+    th     { background: #1a237e; color: white; padding: 8px 10px;
+              text-align: left; white-space: nowrap; cursor:pointer; user-select:none; }
+    th:hover { background: #283593; }
+    th.sort-asc::after  { content: " ▲"; font-size:10px; }
+    th.sort-desc::after { content: " ▼"; font-size:10px; }
+    td     { padding: 6px 10px; border-bottom: 1px solid #eee; white-space: nowrap; }
+    thead  { position: sticky; top: 0; z-index: 10; }
+    tr:hover td { filter: brightness(0.97); transition: background 0.15s; }
+    .badge { background:#e3f2fd; color:#0d47a1; padding:3px 10px;
+              border-radius:12px; font-size:12px; font-weight:bold; }
+    .card-row { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 18px 0; }
+    .card-value { font-size:28px; font-weight:bold; line-height:1; }
+    .section  { background:white; border:1px solid #e0e0e0; border-radius:8px;
+                 padding:18px 20px; margin:12px 0; overflow-x:auto; }
+    details summary {
+      cursor: pointer; font-size:16px; font-weight:bold; color:#1a237e;
+      padding: 4px 0; user-select:none; list-style:none;
+    }
+    details summary::before { content: "▶ "; font-size:12px; }
+    details[open] summary::before { content: "▼ "; font-size:12px; }
+    details summary::-webkit-details-marker { display:none; }
+  </style>
+</head>
+<body>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+    <div>
+      <h1 style="margin-bottom:4px">📊 Multi-Factor S&amp;P 500 Screener v2.0</h1>
+      <p style="margin:6px 0 12px">
+        <span class="badge">2026-12-26</span>&nbsp;
+        <span class="badge">BS Q3/2026 | Flows 2025</span>&nbsp;
+        <span class="badge">7 holdings</span>&nbsp;
+        <span class="badge">Next rebalance: 2027-03-01</span>&nbsp;
+        <span class="badge">NAV: $101,067</span>
+      </p>
+    </div>
+    <div id="price-status" style="font-size:12px;padding:6px 14px;border-radius:20px;background:#fff;border:1px solid #e0e0e0;color:#888;white-space:nowrap;align-self:center">
+      ⏸ Prices as of last run
+    </div>
+  </div>
+
+  <!-- Performance -->
+  <div class="section">
+    <h2>Portfolio Performance</h2>
+    <p style="color:#666;font-size:12px;margin:-4px 0 14px">
+      Inception: 2026-07-22 &nbsp;|&nbsp; Starting value: $99,603
+      &nbsp;|&nbsp; Last rebalance: <b>Dec 5, 2026</b>
+    </p>
+    <div style="display:flex;align-items:stretch;gap:16px;margin-bottom:20px;flex-wrap:wrap">
+      <div style="background:#f0f4ff;border:1px solid #c5cae9;border-radius:10px;padding:16px 24px;min-width:160px;box-shadow:0 2px 4px rgba(0,0,0,0.08)">
+        <div style="font-size:11px;color:#6c757d;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Current Value</div>
+        <div id="port-value" class="card-value" style="color:#1a237e">$101,067</div>
+      </div>
+      <div style="background:#f0f4ff;border:1px solid #c5cae9;border-radius:10px;padding:16px 24px;min-width:160px;box-shadow:0 2px 4px rgba(0,0,0,0.08)">
+        <div style="font-size:11px;color:#6c757d;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Today</div>
+        <div id="port-today" class="card-value" data-pnl="0.00" style="color:#2e7d32">+$0 (+0.00%)</div>
+      </div>
+      <div style="background:#f0f4ff;border:1px solid #c5cae9;border-radius:10px;padding:16px 24px;min-width:160px;box-shadow:0 2px 4px rgba(0,0,0,0.08)">
+        <div style="font-size:11px;color:#6c757d;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Total Return</div>
+        <div id="port-total" class="card-value" style="color:#2e7d32">
+          +$1,464 <span style="font-size:16px">(+1.47%)</span>
+        </div>
+      </div>
+      <div style="background:#f5f5f5;border:1px solid #e0e0e0;border-radius:10px;padding:16px 24px;min-width:140px;box-shadow:0 2px 4px rgba(0,0,0,0.06)">
+        <div style="font-size:11px;color:#9e9e9e;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Uninvested Cash</div>
+        <div class="card-value" style="color:#616161">$633</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px">
+      <div style="font-size:12px;color:#666;font-weight:bold">Portfolio</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <input id="bench-input" type="text" placeholder="Compare vs. SPY or QQQ"
+          style="padding:5px 10px;border:1px solid #c5cae9;border-radius:6px;font-size:12px;width:220px;outline:none"/>
+        <button id="bench-btn" style="padding:5px 12px;background:#1a237e;color:white;border:none;border-radius:6px;font-size:12px;cursor:pointer">Compare</button>
+        <button id="bench-clear" style="padding:5px 8px;background:#eee;color:#555;border:none;border-radius:6px;font-size:12px;cursor:pointer;display:none">✕</button>
+      </div>
+    </div>
+    <div class="card-row"><div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:14px 18px;min-width:110px;text-align:center"><div style="font-size:11px;color:#6c757d;margin-bottom:4px">Today</div><div style="font-size:18px" id="tile-today"><span style="color:#2ca02c;font-weight:bold">+11.36%</span></div></div><div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:14px 18px;min-width:110px;text-align:center"><div style="font-size:11px;color:#6c757d;margin-bottom:4px">1 Month</div><div style="font-size:18px" id="tile-1m"><span style="color:#d62728;font-weight:bold">-3.24%</span></div></div><div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:14px 18px;min-width:110px;text-align:center"><div style="font-size:11px;color:#6c757d;margin-bottom:4px">3 Months</div><div style="font-size:18px" id="tile-3m"><span style="color:#d62728;font-weight:bold">-2.73%</span></div></div><div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:14px 18px;min-width:110px;text-align:center"><div style="font-size:11px;color:#6c757d;margin-bottom:4px">6 Months</div><div style="font-size:18px" id="tile-6m">—</div></div><div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:14px 18px;min-width:110px;text-align:center"><div style="font-size:11px;color:#6c757d;margin-bottom:4px">1 Year</div><div style="font-size:18px" id="tile-1y">—</div></div><div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:14px 18px;min-width:110px;text-align:center"><div style="font-size:11px;color:#6c757d;margin-bottom:4px">3 Years</div><div style="font-size:18px" id="tile-3y">—</div></div><div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:14px 18px;min-width:110px;text-align:center"><div style="font-size:11px;color:#6c757d;margin-bottom:4px">5 Years</div><div style="font-size:18px" id="tile-5y">—</div></div><div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:14px 18px;min-width:110px;text-align:center"><div style="font-size:11px;color:#6c757d;margin-bottom:4px">Since Inception</div><div style="font-size:18px" id="tile-inception"><span style="color:#2ca02c;font-weight:bold">+2.11%</span></div></div></div>
+    <div id="bench-row" style="display:none">
+      <div style="font-size:12px;color:#666;font-weight:bold;margin:6px 0 4px" id="bench-label"></div>
+      <div class="card-row" id="bench-cards"></div>
+    </div>
+    <canvas id="nav-chart" height="80" style="margin-top:12px"></canvas>
+  </div>
+
+  
+  
+            <div style="background:#fffde7;border:2px solid #f9a825;border-radius:8px;padding:20px;margin:20px 0">
+              <h2 style="color:#f57f17;margin-top:0">⭐ High-Conviction Picks (Top 5% — Not In Your Portfolio)</h2>
+              <p style="color:#555;font-size:13px">These stocks score in the top 5% today but are outside your current quarterly holdings.
+              They are <b>not a signal to trade now</b> — they are flagged so you can consider them at your next rebalance.</p>
+              <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px">
+                <tr style="background:#f57f17;color:white">
+                  <th>Ticker</th><th>Price</th><th>Mkt Cap</th>
+                  <th>Momentum</th><th>ROIC</th><th>FCF/EV</th><th>EV/EBITDA</th>
+                  <th>Piotroski</th><th>Accruals</th><th>EPS Surp</th><th>Score</th>
+                </tr>
+                
+            <tr style="background:#fffde7">
+              <td style="font-weight:bold;color:#f57f17;white-space:nowrap">⭐ HPQ<span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">HP</span></td>
+              <td>$32.94</td>
+              <td>29.3B</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:88%;height:10px;border-radius:3px"></div></div> 0.89</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:81%;height:10px;border-radius:3px"></div></div> 32.2%</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:89%;height:10px;border-radius:3px"></div></div> 10.8%</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:90%;height:10px;border-radius:3px"></div></div> 8.4x</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:85%;height:10px;border-radius:3px"></div></div> 6/9</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#d62728;width:36%;height:10px;border-radius:3px"></div></div> 0.36</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:79%;height:10px;border-radius:3px"></div></div> <strong>0.799</strong></td>
+            </tr>
+            <tr style="background:#fffde7">
+              <td style="font-weight:bold;color:#f57f17;white-space:nowrap">⭐ FDXF<span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">FedEx Freight Holding,</span></td>
+              <td>$124.74</td>
+              <td>18.7B</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —x</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —/9</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:82%;height:10px;border-radius:3px"></div></div> <strong>0.824</strong></td>
+            </tr>
+            <tr style="background:#fffde7">
+              <td style="font-weight:bold;color:#f57f17;white-space:nowrap">⭐ CASY<span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Caseys General Stores</span></td>
+              <td>$783.73</td>
+              <td>—B</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:71%;height:10px;border-radius:3px"></div></div> 0.72</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —x</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:85%;height:10px;border-radius:3px"></div></div> 6/9</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:84%;height:10px;border-radius:3px"></div></div> 0.84</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:78%;height:10px;border-radius:3px"></div></div> <strong>0.784</strong></td>
+            </tr>
+            <tr style="background:#fffde7">
+              <td style="font-weight:bold;color:#f57f17;white-space:nowrap">⭐ DLTR<span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Dollar Tree</span></td>
+              <td>$147.31</td>
+              <td>27.4B</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:71%;height:10px;border-radius:3px"></div></div> 0.71</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:91%;height:10px;border-radius:3px"></div></div> 47.7%</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:78%;height:10px;border-radius:3px"></div></div> 11.5x</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:85%;height:10px;border-radius:3px"></div></div> 6/9</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+              <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:80%;height:10px;border-radius:3px"></div></div> <strong>0.807</strong></td>
+            </tr>
+              </table>
+            </div>
+
+  <!-- Holdings table (always visible) -->
+  <div class="section">
+    <h2>Holdings &amp; Positions</h2>
+    <p style="color:#555;font-size:12px;margin:-4px 0 6px">
+      <span style="background:#e8f5e9;padding:2px 8px;border-radius:4px">Green = held</span>&nbsp;
+      <span style="background:#fffde7;padding:2px 8px;border-radius:4px">Yellow = high-conviction alert (not held)</span>
+    </p>
+    <div id="col-toggles" style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;font-size:12px"></div>
+    <table id="holdings-table">
+      <thead><tr>
+        <th data-col="0">#</th><th data-col="1">Ticker</th><th data-col="2">Price</th>
+        <th data-col="3">Alloc %</th><th data-col="4">Qty</th><th data-col="5">Buy Price</th><th data-col="6">Buy Date</th>
+        <th data-col="7">$ Invested</th><th data-col="8">Day Δ $</th><th data-col="9">Day Δ %</th><th data-col="10">Total Ret $</th><th data-col="11">Total Ret %</th><th data-col="12">Score</th>
+      </tr></thead>
+      <tbody>
+        <tr style="background:#e8f5e9" data-ticker="BBY" data-qty="112" data-buypx="102.75" data-prevpx="92.6500015258789" data-stale-val="10376.8" data-stale-cost="11508.0">
+          <td style="text-align:center;font-size:12px;color:#666">1</td>
+          <td style="font-weight:bold;white-space:nowrap">BBY <span style="background:#388e3c;color:white;border-radius:4px;padding:1px 6px;font-size:11px">HELD</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Best Buy</span></td>
+          <td class="live-price" style="text-align:right">$92.65</td>
+          <td style="text-align:right;color:#1a237e;font-weight:bold">18.7%</td>
+          <td style="text-align:right">112</td>
+          <td style="text-align:right">$102.75</td>
+          <td style="text-align:right;color:#555;font-size:12px">Dec 1, 2026</td>
+          <td class="live-invested" style="text-align:right;font-weight:bold">$11,508</td>
+          <td class="live-day-d" style="text-align:right"><span data-sort="0.00" style="color:#2e7d32;font-weight:bold">+$0</span></td>
+          <td class="live-day-pct" style="text-align:right"><span data-sort="0.0000" style="color:#2e7d32;font-weight:bold">+0.00%</span></td>
+          <td class="live-total-ret-d" style="text-align:right"><span data-sort="-1131.20" style="color:#c62828;font-weight:bold">$1,131</span></td>
+          <td class="live-total-ret-pct" style="text-align:right"><span data-sort="-9.8297" style="color:#c62828;font-weight:bold">-9.83%</span></td>
+          <td style="text-align:right;font-size:12px;color:#555">0.851</td>
+        </tr>
+        <tr style="background:#fffde7" data-ticker="FDXF" data-qty="0" data-buypx="0" data-prevpx="0" data-stale-val="0" data-stale-cost="0">
+          <td style="text-align:center;font-size:12px;color:#666">2</td>
+          <td style="font-weight:bold;white-space:nowrap">FDXF <span style="background:#f9a825;color:#333;border-radius:4px;padding:1px 6px;font-size:11px">ALERT</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">FedEx Freight Holding,</span></td>
+          <td class="live-price" style="text-align:right">$124.74</td>
+          <td style="text-align:right;color:#1a237e;font-weight:bold">—</td>
+          <td style="text-align:right">—</td>
+          <td style="text-align:right">—</td>
+          <td style="text-align:right;color:#555;font-size:12px">—</td>
+          <td class="live-invested" style="text-align:right;font-weight:bold">—</td>
+          <td class="live-day-d" style="text-align:right">—</td>
+          <td class="live-day-pct" style="text-align:right">—</td>
+          <td class="live-total-ret-d" style="text-align:right">—</td>
+          <td class="live-total-ret-pct" style="text-align:right">—</td>
+          <td style="text-align:right;font-size:12px;color:#555">0.824</td>
+        </tr>
+        <tr style="background:#e8f5e9" data-ticker="SWK" data-qty="151" data-buypx="110.13" data-prevpx="102.16999816894531" data-stale-val="15427.67" data-stale-cost="16629.63">
+          <td style="text-align:center;font-size:12px;color:#666">3</td>
+          <td style="font-weight:bold;white-space:nowrap">SWK <span style="background:#388e3c;color:white;border-radius:4px;padding:1px 6px;font-size:11px">HELD</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Stanley Black & Decker</span></td>
+          <td class="live-price" style="text-align:right">$102.17</td>
+          <td style="text-align:right;color:#1a237e;font-weight:bold">18.7%</td>
+          <td style="text-align:right">151</td>
+          <td style="text-align:right">$110.13</td>
+          <td style="text-align:right;color:#555;font-size:12px">Dec 1, 2026</td>
+          <td class="live-invested" style="text-align:right;font-weight:bold">$16,630</td>
+          <td class="live-day-d" style="text-align:right"><span data-sort="0.00" style="color:#2e7d32;font-weight:bold">+$0</span></td>
+          <td class="live-day-pct" style="text-align:right"><span data-sort="0.0000" style="color:#2e7d32;font-weight:bold">+0.00%</span></td>
+          <td class="live-total-ret-d" style="text-align:right"><span data-sort="-1201.96" style="color:#c62828;font-weight:bold">$1,202</span></td>
+          <td class="live-total-ret-pct" style="text-align:right"><span data-sort="-7.2278" style="color:#c62828;font-weight:bold">-7.23%</span></td>
+          <td style="text-align:right;font-size:12px;color:#555">0.809</td>
+        </tr>
+        <tr style="background:#fffde7" data-ticker="DLTR" data-qty="0" data-buypx="0" data-prevpx="0" data-stale-val="0" data-stale-cost="0">
+          <td style="text-align:center;font-size:12px;color:#666">4</td>
+          <td style="font-weight:bold;white-space:nowrap">DLTR <span style="background:#f9a825;color:#333;border-radius:4px;padding:1px 6px;font-size:11px">ALERT</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Dollar Tree</span></td>
+          <td class="live-price" style="text-align:right">$147.31</td>
+          <td style="text-align:right;color:#1a237e;font-weight:bold">—</td>
+          <td style="text-align:right">—</td>
+          <td style="text-align:right">—</td>
+          <td style="text-align:right;color:#555;font-size:12px">—</td>
+          <td class="live-invested" style="text-align:right;font-weight:bold">—</td>
+          <td class="live-day-d" style="text-align:right">—</td>
+          <td class="live-day-pct" style="text-align:right">—</td>
+          <td class="live-total-ret-d" style="text-align:right">—</td>
+          <td class="live-total-ret-pct" style="text-align:right">—</td>
+          <td style="text-align:right;font-size:12px;color:#555">0.807</td>
+        </tr>
+        <tr style="background:#e8f5e9" data-ticker="AIZ" data-qty="62" data-buypx="310.24" data-prevpx="305.4100036621094" data-stale-val="18935.42" data-stale-cost="19234.88">
+          <td style="text-align:center;font-size:12px;color:#666">5</td>
+          <td style="font-weight:bold;white-space:nowrap">AIZ <span style="background:#388e3c;color:white;border-radius:4px;padding:1px 6px;font-size:11px">HELD</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Assurant</span></td>
+          <td class="live-price" style="text-align:right">$305.41</td>
+          <td style="text-align:right;color:#1a237e;font-weight:bold">18.7%</td>
+          <td style="text-align:right">62</td>
+          <td style="text-align:right">$310.24</td>
+          <td style="text-align:right;color:#555;font-size:12px">Dec 3, 2026</td>
+          <td class="live-invested" style="text-align:right;font-weight:bold">$19,235</td>
+          <td class="live-day-d" style="text-align:right"><span data-sort="0.00" style="color:#2e7d32;font-weight:bold">+$0</span></td>
+          <td class="live-day-pct" style="text-align:right"><span data-sort="0.0000" style="color:#2e7d32;font-weight:bold">+0.00%</span></td>
+          <td class="live-total-ret-d" style="text-align:right"><span data-sort="-299.46" style="color:#c62828;font-weight:bold">$299</span></td>
+          <td class="live-total-ret-pct" style="text-align:right"><span data-sort="-1.5569" style="color:#c62828;font-weight:bold">-1.56%</span></td>
+          <td style="text-align:right;font-size:12px;color:#555">0.801</td>
+        </tr>
+        <tr style="background:#fffde7" data-ticker="HPQ" data-qty="0" data-buypx="0" data-prevpx="0" data-stale-val="0" data-stale-cost="0">
+          <td style="text-align:center;font-size:12px;color:#666">6</td>
+          <td style="font-weight:bold;white-space:nowrap">HPQ <span style="background:#f9a825;color:#333;border-radius:4px;padding:1px 6px;font-size:11px">ALERT</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">HP</span></td>
+          <td class="live-price" style="text-align:right">$32.94</td>
+          <td style="text-align:right;color:#1a237e;font-weight:bold">—</td>
+          <td style="text-align:right">—</td>
+          <td style="text-align:right">—</td>
+          <td style="text-align:right;color:#555;font-size:12px">—</td>
+          <td class="live-invested" style="text-align:right;font-weight:bold">—</td>
+          <td class="live-day-d" style="text-align:right">—</td>
+          <td class="live-day-pct" style="text-align:right">—</td>
+          <td class="live-total-ret-d" style="text-align:right">—</td>
+          <td class="live-total-ret-pct" style="text-align:right">—</td>
+          <td style="text-align:right;font-size:12px;color:#555">0.799</td>
+        </tr>
+        <tr style="background:#fffde7" data-ticker="CASY" data-qty="0" data-buypx="0" data-prevpx="0" data-stale-val="0" data-stale-cost="0">
+          <td style="text-align:center;font-size:12px;color:#666">7</td>
+          <td style="font-weight:bold;white-space:nowrap">CASY <span style="background:#f9a825;color:#333;border-radius:4px;padding:1px 6px;font-size:11px">ALERT</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Caseys General Stores</span></td>
+          <td class="live-price" style="text-align:right">$783.73</td>
+          <td style="text-align:right;color:#1a237e;font-weight:bold">—</td>
+          <td style="text-align:right">—</td>
+          <td style="text-align:right">—</td>
+          <td style="text-align:right;color:#555;font-size:12px">—</td>
+          <td class="live-invested" style="text-align:right;font-weight:bold">—</td>
+          <td class="live-day-d" style="text-align:right">—</td>
+          <td class="live-day-pct" style="text-align:right">—</td>
+          <td class="live-total-ret-d" style="text-align:right">—</td>
+          <td class="live-total-ret-pct" style="text-align:right">—</td>
+          <td style="text-align:right;font-size:12px;color:#555">0.784</td>
+        </tr>
+        <tr style="background:#e8f5e9" data-ticker="BMY" data-qty="305" data-buypx="67.145" data-prevpx="56.529998779296875" data-stale-val="17241.65" data-stale-cost="20479.22">
+          <td style="text-align:center;font-size:12px;color:#666">9</td>
+          <td style="font-weight:bold;white-space:nowrap">BMY <span style="background:#388e3c;color:white;border-radius:4px;padding:1px 6px;font-size:11px">HELD</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Bristol-Myers Squibb</span></td>
+          <td class="live-price" style="text-align:right">$56.53</td>
+          <td style="text-align:right;color:#1a237e;font-weight:bold">18.7%</td>
+          <td style="text-align:right">305</td>
+          <td style="text-align:right">$67.14</td>
+          <td style="text-align:right;color:#555;font-size:12px">Sep 1, 2026</td>
+          <td class="live-invested" style="text-align:right;font-weight:bold">$20,479</td>
+          <td class="live-day-d" style="text-align:right"><span data-sort="0.00" style="color:#2e7d32;font-weight:bold">+$0</span></td>
+          <td class="live-day-pct" style="text-align:right"><span data-sort="0.0000" style="color:#2e7d32;font-weight:bold">+0.00%</span></td>
+          <td class="live-total-ret-d" style="text-align:right"><span data-sort="-3237.58" style="color:#c62828;font-weight:bold">$3,238</span></td>
+          <td class="live-total-ret-pct" style="text-align:right"><span data-sort="-15.8091" style="color:#c62828;font-weight:bold">-15.81%</span></td>
+          <td style="text-align:right;font-size:12px;color:#555">0.775</td>
+        </tr>
+        <tr style="background:#e8f5e9" data-ticker="NTAP" data-qty="57" data-buypx="172.42" data-prevpx="206.17999267578125" data-stale-val="11752.26" data-stale-cost="9827.94">
+          <td style="text-align:center;font-size:12px;color:#666">11</td>
+          <td style="font-weight:bold;white-space:nowrap">NTAP <span style="background:#388e3c;color:white;border-radius:4px;padding:1px 6px;font-size:11px">HELD</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">NetApp</span></td>
+          <td class="live-price" style="text-align:right">$206.18</td>
+          <td style="text-align:right;color:#1a237e;font-weight:bold">12.2%</td>
+          <td style="text-align:right">57</td>
+          <td style="text-align:right">$172.42</td>
+          <td style="text-align:right;color:#555;font-size:12px">Dec 4, 2026</td>
+          <td class="live-invested" style="text-align:right;font-weight:bold">$9,828</td>
+          <td class="live-day-d" style="text-align:right"><span data-sort="0.00" style="color:#2e7d32;font-weight:bold">+$0</span></td>
+          <td class="live-day-pct" style="text-align:right"><span data-sort="0.0000" style="color:#2e7d32;font-weight:bold">+0.00%</span></td>
+          <td class="live-total-ret-d" style="text-align:right"><span data-sort="1924.32" style="color:#2e7d32;font-weight:bold">+$1,924</span></td>
+          <td class="live-total-ret-pct" style="text-align:right"><span data-sort="19.5801" style="color:#2e7d32;font-weight:bold">+19.58%</span></td>
+          <td style="text-align:right;font-size:12px;color:#555">0.761</td>
+        </tr><tr style="display:none" data-ticker="NEM" data-qty="119" data-buypx="114.43" data-prevpx="108.69000244140625" data-stale-val="12934.11" data-stale-cost="13617.17"></tr><tr style="display:none" data-ticker="SBUX" data-qty="135" data-buypx="109.26" data-prevpx="106.66000366210938" data-stale-val="14399.1" data-stale-cost="14750.1"></tr>
+        <tr id="holdings-totals" style="background:#e8eaf6;font-weight:bold;border-top:2px solid #9fa8da">
+          <td colspan="7" style="text-align:right;color:#1a237e;padding-right:12px">Totals</td>
+          <td id="tot-invested" style="text-align:right">$77,680</td>
+          <td id="tot-day-d"  style="text-align:right"><span data-sort="0.0000" style="color:#2e7d32;font-weight:bold">+$0</span></td>
+          <td id="tot-day-pct" style="text-align:right"><span data-sort="0.0000" style="color:#2e7d32;font-weight:bold">+0.00%</span></td>
+          <td id="tot-ret-d"  style="text-align:right"><span data-sort="-3945.8757" style="color:#c62828;font-weight:bold">$3,946</span></td>
+          <td id="tot-ret-pct" style="text-align:right"><span data-sort="-5.0797" style="color:#c62828;font-weight:bold">5.08%</span></td>
+          <td></td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <!-- Factor scores (collapsible) -->
+  <div class="section">
+    <details>
+      <summary>Factor Scores &amp; Composite — Full Universe Top Ranks</summary>
+      <p style="color:#555;font-size:12px;margin:8px 0">
+        Hard filters: MktCap≥$1B · ROIC≥8% · Piotroski≥5/9 · Debt/EBITDA≤3.5x · EV/EBITDA≤25x<br>
+        Weights: Momentum 20% · ROIC 20% · FCF/EV 15% · EV/EBITDA 10% · Piotroski 10% · Accruals 10% · EPS Surp 10% · Rev 5%
+      </p>
+      <table>
+        <thead><tr>
+          <th>#</th><th>Ticker</th>
+          <th>Momentum (20%)</th><th>ROIC (20%)</th><th>FCF/EV (15%)</th>
+          <th>EV/EBITDA (10%)</th><th>Piotroski (10%)</th>
+          <th>Accruals (10%)</th><th>EPS Surp (10%)</th><th>Composite</th>
+        </tr></thead>
+        <tbody>
+        <tr style="background:#e8f5e9">
+          <td style="text-align:center;font-size:12px;color:#666">1</td>
+          <td style="font-weight:bold;white-space:nowrap">BBY <span style="background:#388e3c;color:white;border-radius:4px;padding:1px 6px;font-size:11px">HELD</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Best Buy</span></td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:94%;height:10px;border-radius:3px"></div></div> 0.94</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:87%;height:10px;border-radius:3px"></div></div> 43.0%</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:78%;height:10px;border-radius:3px"></div></div> 7.2%</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:90%;height:10px;border-radius:3px"></div></div> 7.8x</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:85%;height:10px;border-radius:3px"></div></div> 6/9</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:68%;height:10px;border-radius:3px"></div></div> 0.68</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:85%;height:10px;border-radius:3px"></div></div> <strong>0.851</strong></td>
+        </tr>
+        <tr style="background:#fffde7">
+          <td style="text-align:center;font-size:12px;color:#666">2</td>
+          <td style="font-weight:bold;white-space:nowrap">FDXF <span style="background:#f9a825;color:#333;border-radius:4px;padding:1px 6px;font-size:11px">ALERT</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">FedEx Freight Holding,</span></td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —x</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —/9</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:82%;height:10px;border-radius:3px"></div></div> <strong>0.824</strong></td>
+        </tr>
+        <tr style="background:#e8f5e9">
+          <td style="text-align:center;font-size:12px;color:#666">3</td>
+          <td style="font-weight:bold;white-space:nowrap">SWK <span style="background:#388e3c;color:white;border-radius:4px;padding:1px 6px;font-size:11px">HELD</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Stanley Black & Decker</span></td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:92%;height:10px;border-radius:3px"></div></div> 0.93</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —x</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:97%;height:10px;border-radius:3px"></div></div> 7/9</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#ff7f0e;width:41%;height:10px;border-radius:3px"></div></div> 0.41</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:80%;height:10px;border-radius:3px"></div></div> <strong>0.809</strong></td>
+        </tr>
+        <tr style="background:#fffde7">
+          <td style="text-align:center;font-size:12px;color:#666">4</td>
+          <td style="font-weight:bold;white-space:nowrap">DLTR <span style="background:#f9a825;color:#333;border-radius:4px;padding:1px 6px;font-size:11px">ALERT</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Dollar Tree</span></td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:71%;height:10px;border-radius:3px"></div></div> 0.71</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:91%;height:10px;border-radius:3px"></div></div> 47.7%</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:78%;height:10px;border-radius:3px"></div></div> 11.5x</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:85%;height:10px;border-radius:3px"></div></div> 6/9</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:80%;height:10px;border-radius:3px"></div></div> <strong>0.807</strong></td>
+        </tr>
+        <tr style="background:#e8f5e9">
+          <td style="text-align:center;font-size:12px;color:#666">5</td>
+          <td style="font-weight:bold;white-space:nowrap">AIZ <span style="background:#388e3c;color:white;border-radius:4px;padding:1px 6px;font-size:11px">HELD</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Assurant</span></td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:87%;height:10px;border-radius:3px"></div></div> 0.87</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:91%;height:10px;border-radius:3px"></div></div> 12.1%</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —x</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:85%;height:10px;border-radius:3px"></div></div> 6/9</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#d62728;width:38%;height:10px;border-radius:3px"></div></div> 0.39</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:80%;height:10px;border-radius:3px"></div></div> <strong>0.801</strong></td>
+        </tr>
+        <tr style="background:#fffde7">
+          <td style="text-align:center;font-size:12px;color:#666">6</td>
+          <td style="font-weight:bold;white-space:nowrap">HPQ <span style="background:#f9a825;color:#333;border-radius:4px;padding:1px 6px;font-size:11px">ALERT</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">HP</span></td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:88%;height:10px;border-radius:3px"></div></div> 0.89</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:81%;height:10px;border-radius:3px"></div></div> 32.2%</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:89%;height:10px;border-radius:3px"></div></div> 10.8%</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:90%;height:10px;border-radius:3px"></div></div> 8.4x</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:85%;height:10px;border-radius:3px"></div></div> 6/9</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#d62728;width:36%;height:10px;border-radius:3px"></div></div> 0.36</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:79%;height:10px;border-radius:3px"></div></div> <strong>0.799</strong></td>
+        </tr>
+        <tr style="background:#fffde7">
+          <td style="text-align:center;font-size:12px;color:#666">7</td>
+          <td style="font-weight:bold;white-space:nowrap">CASY <span style="background:#f9a825;color:#333;border-radius:4px;padding:1px 6px;font-size:11px">ALERT</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Caseys General Stores</span></td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:71%;height:10px;border-radius:3px"></div></div> 0.72</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —x</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:85%;height:10px;border-radius:3px"></div></div> 6/9</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:84%;height:10px;border-radius:3px"></div></div> 0.84</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:78%;height:10px;border-radius:3px"></div></div> <strong>0.784</strong></td>
+        </tr>
+        <tr style="background:#e8f5e9">
+          <td style="text-align:center;font-size:12px;color:#666">9</td>
+          <td style="font-weight:bold;white-space:nowrap">BMY <span style="background:#388e3c;color:white;border-radius:4px;padding:1px 6px;font-size:11px">HELD</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">Bristol-Myers Squibb</span></td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:63%;height:10px;border-radius:3px"></div></div> 0.63</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —x</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:97%;height:10px;border-radius:3px"></div></div> 7/9</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:86%;height:10px;border-radius:3px"></div></div> 0.87</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:77%;height:10px;border-radius:3px"></div></div> <strong>0.775</strong></td>
+        </tr>
+        <tr style="background:#e8f5e9">
+          <td style="text-align:center;font-size:12px;color:#666">11</td>
+          <td style="font-weight:bold;white-space:nowrap">NTAP <span style="background:#388e3c;color:white;border-radius:4px;padding:1px 6px;font-size:11px">HELD</span><span style="color:#888;font-size:11px;display:block;line-height:1.1;font-weight:normal">NetApp</span></td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:93%;height:10px;border-radius:3px"></div></div> 0.94</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:86%;height:10px;border-radius:3px"></div></div> 40.4%</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#ff7f0e;width:59%;height:10px;border-radius:3px"></div></div> 4.6%</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#ff7f0e;width:41%;height:10px;border-radius:3px"></div></div> 22.2x</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:85%;height:10px;border-radius:3px"></div></div> 6/9</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:83%;height:10px;border-radius:3px"></div></div> 0.84</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="width:0%;height:10px"></div></div> —</td>
+          <td><div style="background:#eee;border-radius:3px;width:100px;display:inline-block;vertical-align:middle"><div style="background:#2ca02c;width:76%;height:10px;border-radius:3px"></div></div> <strong>0.761</strong></td>
+        </tr></tbody>
+      </table>
+    </details>
+  </div>
+
+  <p style="color:#bbb;font-size:11px;margin-top:16px">
+    live_monitor.py &nbsp;|&nbsp; Data: SEC EDGAR XBRL + Yahoo Finance &nbsp;|&nbsp; Not financial advice.
+    &nbsp;|&nbsp; <span id="live-status" style="color:#1a237e">⏳ Fetching live prices…</span>
+  </p>
+
+<script>
+// ── Live price refresh ────────────────────────────────────────────────────────
+(function() {
+  const PORTFOLIO_BASE = 99603.00;
+  const CASH_BUFFER    = 632.92;
+  const NAV_HISTORY = {"2026-07-22": 100646.84, "2026-07-23": 102435.05, "2026-07-24": 100648.52, "2026-07-25": 100648.52, "2026-07-27": 100804.26, "2026-07-28": 98866.85, "2026-07-29": 96938.63, "2026-07-30": 100027.9, "2026-07-31": 100700.01, "2026-08-01": 100700.01, "2026-08-03": 103204.06, "2026-08-04": 107147.08, "2026-08-05": 108819.81, "2026-08-06": 109308.51, "2026-08-07": 115284.04, "2026-08-10": 113626.07, "2026-08-11": 113704.23, "2026-08-12": 116414.3, "2026-08-13": 112995.92, "2026-08-14": 114687.32, "2026-08-17": 115763.41, "2026-08-18": 112175.49, "2026-08-19": 112714.83, "2026-08-20": 112193.37, "2026-08-21": 112779.73007202148, "2026-08-24": 112519.81949615479, "2026-08-25": 113547.81215667725, "2026-08-26": 113515.21475219727, "2026-08-27": 112752.79002380371, "2026-08-28": 110540.32111358643, "2026-08-29": 110540.32111358643, "2026-08-31": 108980.77020263672, "2026-09-01": 108980.76967864993, "2026-09-02": 108980.77, "2026-09-03": 108980.77, "2026-09-04": 108980.77, "2026-09-07": 108980.77, "2026-09-08": 106967.34112884522, "2026-09-09": 105012.04263641358, "2026-09-10": 104943.77118255616, "2026-09-11": 106820.09791900635, "2026-09-14": 105540.99729492188, "2026-09-15": 105245.22906448365, "2026-09-16": 105586.07966186524, "2026-09-17": 106264.69010879517, "2026-09-18": 106128.25923110962, "2026-09-21": 106599.0078730774, "2026-09-22": 105320.07226898194, "2026-09-23": 103394.0611529541, "2026-09-24": 103501.01007415772, "2026-09-25": 104557.82045318604, "2026-09-28": 105067.2497782898, "2026-09-29": 105010.35908843995, "2026-09-30": 105066.00031997681, "2026-10-01": 105501.41926528931, "2026-10-02": 107166.91548110962, "2026-10-03": 105631.09051086426, "2026-10-05": 105809.16221572876, "2026-10-06": 107035.24822189331, "2026-10-07": 107433.6618914795, "2026-10-08": 107495.00153686524, "2026-10-09": 108722.2218699646, "2026-10-10": 107444.24183990479, "2026-10-12": 107130.75932647705, "2026-10-13": 106709.85820343018, "2026-10-14": 106672.18872406006, "2026-10-15": 107904.79005004883, "2026-10-16": 106554.9815097046, "2026-10-19": 106564.98268081665, "2026-10-20": 108526.06113769532, "2026-10-21": 108508.40202667237, "2026-10-22": 110898.14636566163, "2026-10-23": 109804.56867935181, "2026-10-26": 111682.60814620972, "2026-10-27": 111726.18249084473, "2026-10-28": 111289.00941421509, "2026-10-29": 113020.79587127686, "2026-10-30": 110552.93067123413, "2026-10-31": 113051.34071685791, "2026-11-02": 111185.78020431519, "2026-11-03": 109769.22404815674, "2026-11-04": 112333.02458526612, "2026-11-05": 104241.9506602478, "2026-11-06": 103022.95557357788, "2026-11-07": 102275.67937042237, "2026-11-09": 105684.42976715088, "2026-11-10": 106408.55972625733, "2026-11-11": 108689.46790267945, "2026-11-12": 108337.49050476075, "2026-11-13": 106674.74548294068, "2026-11-14": 108337.49050476075, "2026-11-16": 105156.3121295166, "2026-11-17": 104116.00066711426, "2026-11-18": 103665.43005325318, "2026-11-19": 102114.10890151978, "2026-11-20": 99286.65013839722, "2026-11-21": 102114.10890151978, "2026-11-24": 104798.27863265992, "2026-11-25": 105105.43090774537, "2026-11-26": 105105.43090774537, "2026-11-27": 106596.41842605591, "2026-11-28": 106596.41842605591, "2026-12-01": 106596.41842605591, "2026-12-02": 106596.41842605591, "2026-12-03": 106596.41842605591, "2026-12-04": 106596.41842605591, "2026-12-05": 106596.41842605591, "2026-12-08": 105923.89845993042, "2026-12-09": 104590.49089004517, "2026-12-10": 105058.88933517456, "2026-12-11": 101143.29018356324, "2026-12-12": 99890.36035110474, "2026-12-15": 96356.09847595215, "2026-12-16": 96309.64744522095, "2026-12-17": 97471.59445907593, "2026-12-18": 99986.80004837037, "2026-12-19": 99836.93958618164, "2026-12-21": 99592.18739273072, "2026-12-22": 100103.17453720093, "2026-12-23": 100607.13211013794, "2026-12-24": 101699.92865707398, "2026-12-25": 91323.12848617554, "2026-12-26": 101699.92865707398};
+
+  const rows = Array.from(document.querySelectorAll('tr[data-ticker]'));
+  if (!rows.length) return;
+
+  const heldRows = rows.filter(r => parseFloat(r.dataset.qty) > 0);
+  const tickers  = heldRows.map(r => r.dataset.ticker);
+
+  // Sequential requests to Finnhub with stagger to stay under 60 req/min rate limit
+  const FINNHUB_TOKEN = 'd93d6v1r01qgqnua64j0d93d6v1r01qgqnua64jg';
+  const quotes = {};
+
+  const delay = ms => new Promise(res => setTimeout(res, ms));
+  const fmt2 = n => '$' + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmtI = n => Math.abs(n).toLocaleString('en-US', {maximumFractionDigits:0});
+  const col  = n => n >= 0 ? '#2e7d32' : '#c62828';
+  const sgn  = n => n >= 0 ? '+' : '−';
+
+  // Seed totals from server-rendered stale values so portfolio cards always
+  // show correct numbers — even before Finnhub responds.
+  // As each live price arrives we replace that ticker's contribution.
+  const staleVal  = {};   // tk -> last server-rendered market value
+  const staleCost = {};   // tk -> cost basis
+  heldRows.forEach(r => {
+    staleVal[r.dataset.ticker]  = parseFloat(r.dataset.staleVal)  || 0;
+    staleCost[r.dataset.ticker] = parseFloat(r.dataset.staleCost) || 0;
+  });
+
+  // liveVal tracks the best known value per ticker (starts at stale, updates live)
+  const liveVal     = {...staleVal};
+  const livePrevVal = {};  // tk -> qty * prevClose, populated as quotes arrive
+
+  function updateSummaryCards() {
+    const posVal      = Object.values(liveVal).reduce((s,v) => s+v, 0);
+    const totalValue  = posVal + CASH_BUFFER;  // positions + uninvested cash
+    const totalDayChg = Object.values(livePrevVal).reduce((s,v) => s+v, 0);
+
+    const totalRet  = totalValue - PORTFOLIO_BASE;
+    const totalRetP = PORTFOLIO_BASE > 0 ? totalRet / PORTFOLIO_BASE : 0;
+    const prevTotal = totalValue - totalDayChg;
+    const dayPct    = prevTotal > 0 ? totalDayChg / prevTotal : 0;
+
+    document.getElementById('port-value').textContent =
+      '$' + totalValue.toLocaleString('en-US', {maximumFractionDigits:0});
+    document.getElementById('port-today').innerHTML =
+      `<span style="color:${col(totalDayChg)}">${sgn(totalDayChg)}$${fmtI(totalDayChg)} (${sgn(dayPct)}${Math.abs(dayPct*100).toFixed(2)}%)</span>`;
+    document.getElementById('port-total').innerHTML =
+      `<span style="color:${col(totalRet)}">${sgn(totalRet)}$${fmtI(totalRet)} (${sgn(totalRetP)}${Math.abs(totalRetP*100).toFixed(2)}%)</span>`;
+
+    // Period tiles
+    const tileCol = n => n >= 0 ? '#2ca02c' : '#d62728';
+    const tileSgn = n => n >= 0 ? '+' : '';
+    const fmtTile = pct => `<span style="color:${tileCol(pct)};font-weight:bold">${tileSgn(pct)}${(pct*100).toFixed(2)}%</span>`;
+    const setTile = (id, pct) => { const el = document.getElementById(id); if (el) el.innerHTML = fmtTile(pct); };
+
+    const prevTotalForDay = totalValue - totalDayChg;
+    setTile('tile-today', prevTotalForDay > 0 ? totalDayChg / prevTotalForDay : 0);
+    setTile('tile-inception', PORTFOLIO_BASE > 0 ? (totalValue - PORTFOLIO_BASE) / PORTFOLIO_BASE : 0);
+
+    // Period tiles (1m/3m/etc) are rendered server-side and never overwritten by JS
+  }
+
+  // Run once immediately with stale data so cards are never blank/wrong
+  updateSummaryCards();
+
+  function setStatus(text, color) {
+    const el = document.getElementById('price-status');
+    if (el) { el.textContent = text; el.style.color = color; el.style.borderColor = color === '#388e3c' ? '#a5d6a7' : '#e0e0e0'; }
+  }
+
+  function updateHoldingsTotals() {
+    let totInv = 0, totPrevVal = 0, totDayD = 0, totRetD = 0;
+    heldRows.forEach(r => {
+      const tk     = r.dataset.ticker;
+      const qty    = parseFloat(r.dataset.qty)    || 0;
+      const buyPx  = parseFloat(r.dataset.buypx)  || 0;
+      const prevPx = parseFloat(r.dataset.prevpx) || 0;
+      const cost   = qty * buyPx;
+      if (cost <= 0) return;
+      totInv += cost;
+      const q = quotes[tk];
+      const curPx   = q ? q.price     : (parseFloat(r.dataset.staleVal)  / qty || 0);
+      const prevPxQ = q ? q.prevClose : prevPx;
+      if (curPx  > 0 && prevPxQ > 0) {
+        totPrevVal += qty * prevPxQ;
+        totDayD    += (curPx - prevPxQ) * qty;
+      }
+      if (curPx > 0) totRetD += (curPx - buyPx) * qty;
+    });
+
+    const totDayP = totPrevVal > 0 ? totDayD / totPrevVal : null;
+    const totRetP = totInv     > 0 ? totRetD / totInv     : null;
+
+    const mkCell = (val, fmt) => {
+      if (val === null) return '—';
+      const c = val >= 0 ? '#2e7d32' : '#c62828';
+      const s = val >= 0 ? '+' : '';
+      return `<span style="color:${c};font-weight:bold">${s}${fmt(val)}</span>`;
+    };
+    const fmtD = v => '$' + Math.abs(v).toLocaleString('en-US', {maximumFractionDigits:0});
+    const fmtP = v => Math.abs(v*100).toFixed(2) + '%';
+
+    const setEl = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
+    setEl('tot-invested', '$' + totInv.toLocaleString('en-US', {maximumFractionDigits:0}));
+    setEl('tot-day-d',   mkCell(totPrevVal > 0 ? totDayD : null, fmtD));
+    setEl('tot-day-pct', mkCell(totDayP, fmtP));
+    setEl('tot-ret-d',   mkCell(totInv > 0 ? totRetD : null, fmtD));
+    setEl('tot-ret-pct', mkCell(totRetP, fmtP));
+  }
+
+  const fetchAll = async () => {
+    setStatus('⏳ Fetching prices…', '#f57c00');
+    for (const tk of tickers) {
+      try {
+        const q = await fetch(`https://finnhub.io/api/v1/quote?symbol=${tk}&token=${FINNHUB_TOKEN}`).then(r => r.json());
+        if (!q.c) { await delay(1100); continue; }
+        quotes[tk] = { price: q.c, prevClose: q.pc };
+
+        // Update this ticker's row
+        const row   = heldRows.find(r => r.dataset.ticker === tk);
+        const qty   = parseFloat(row.dataset.qty)   || 0;
+        const buyPx = parseFloat(row.dataset.buypx) || 0;
+        const price     = q.c;
+        const prevClose = q.pc;
+        const curVal    = qty * price;
+        const dayChgD   = (price - prevClose) * qty;
+        const dayChgP   = prevClose > 0 ? (price - prevClose) / prevClose : 0;
+        const totRetD   = (price - buyPx) * qty;
+        const totRetP   = buyPx > 0 ? (price - buyPx) / buyPx : 0;
+
+        row.querySelector('.live-price').textContent    = fmt2(price);
+        row.querySelector('.live-invested').textContent = '$' + fmtI(curVal);
+        row.querySelector('.live-day-d').innerHTML      =
+          `<span data-sort="${dayChgD.toFixed(2)}" style="color:${col(dayChgD)};font-weight:bold">${sgn(dayChgD)}$${fmtI(dayChgD)}</span>`;
+        row.querySelector('.live-day-pct').innerHTML    =
+          `<span data-sort="${(dayChgP*100).toFixed(4)}" style="color:${col(dayChgP)};font-weight:bold">${sgn(dayChgP)}${Math.abs(dayChgP*100).toFixed(2)}%</span>`;
+        const _trDEl = row.querySelector('.live-total-ret-d');
+        if (_trDEl) {
+          _trDEl.innerHTML = `<span data-sort="${totRetD.toFixed(2)}" style="color:${col(totRetD)};font-weight:bold">${sgn(totRetD)}$${fmtI(totRetD)}</span>`;
+        }
+        const _trPEl = row.querySelector('.live-total-ret-pct');
+        if (_trPEl) {
+          _trPEl.innerHTML = `<span data-sort="${(totRetP*100).toFixed(4)}" style="color:${col(totRetP)};font-weight:bold">${sgn(totRetP)}${Math.abs(totRetP*100).toFixed(2)}%</span>`;
+        }
+
+        // Update running totals with live data and refresh cards incrementally
+        liveVal[tk]     = curVal;
+        livePrevVal[tk] = dayChgD;
+        updateSummaryCards();
+        updateHoldingsTotals();
+
+      } catch(e) {}
+      await delay(1100);
+    }
+  };
+
+  const runFetch = () => fetchAll().then(() => {
+    const t = new Date().toLocaleTimeString('en-US', {timeZone:'America/New_York', hour:'2-digit', minute:'2-digit'});
+    setStatus(`✅ Updated ${t} ET`, '#388e3c');
+    document.getElementById('live-status').textContent = `✅ Live prices as of ${t} ET`;
+  })
+  .catch(() => {
+    setStatus('⚠️ Fetch failed', '#c62828');
+    document.getElementById('live-status').textContent = '⚠️ Live price fetch failed — showing last run data';
+  });
+
+  runFetch();
+
+  // ── Column sort ──────────────────────────────────────────────────────────────
+  (function() {
+    const table = document.getElementById('holdings-table');
+    if (!table) return;
+    let sortCol = -1, sortAsc = true;
+    table.querySelectorAll('thead th').forEach(th => {
+      th.addEventListener('click', () => {
+        const col = parseInt(th.dataset.col);
+        sortAsc = (sortCol === col) ? !sortAsc : true;
+        sortCol = col;
+        table.querySelectorAll('thead th').forEach(t => t.classList.remove('sort-asc','sort-desc'));
+        th.classList.add(sortAsc ? 'sort-asc' : 'sort-desc');
+        const tbody = table.querySelector('tbody');
+        const totalsRow = tbody.querySelector('#holdings-totals');
+        const rows  = Array.from(tbody.querySelectorAll('tr')).filter(r => r.id !== 'holdings-totals');
+        rows.sort((a, b) => {
+          const aC = a.cells[col], bC = b.cells[col];
+          const aText = (aC ? aC.textContent : '').trim();
+          const bText = (bC ? bC.textContent : '').trim();
+          const aSpan = aC ? aC.querySelector('[data-sort]') : null;
+          const bSpan = bC ? bC.querySelector('[data-sort]') : null;
+          const aNum  = aSpan ? parseFloat(aSpan.dataset.sort) : (aC && aC.dataset.sort !== undefined ? parseFloat(aC.dataset.sort) : parseFloat(aText.replace(/[^0-9.\-]/g, '')));
+          const bNum  = bSpan ? parseFloat(bSpan.dataset.sort) : (bC && bC.dataset.sort !== undefined ? parseFloat(bC.dataset.sort) : parseFloat(bText.replace(/[^0-9.\-]/g, '')));
+          const cmp   = isNaN(aNum) || isNaN(bNum) ? aText.localeCompare(bText) : aNum - bNum;
+          return sortAsc ? cmp : -cmp;
+        });
+        rows.forEach(r => tbody.appendChild(r));
+        if (totalsRow) tbody.appendChild(totalsRow);
+      });
+    });
+  })();
+
+  // ── Benchmark comparison ─────────────────────────────────────────────────────
+  (function() {
+    const BENCH_DATA = {"QQQ": {"2021-12-27": 391.41619873046875, "2021-12-28": 389.60211181640625, "2021-12-29": 389.54388427734375, "2021-12-30": 388.37982177734375, "2021-12-31": 385.9544982910156, "2022-01-03": 389.6700134277344, "2022-01-04": 384.6157531738281, "2022-01-05": 372.7998962402344, "2022-01-06": 372.5380554199219, "2022-01-07": 368.5023193359375, "2022-01-10": 368.744873046875, "2022-01-11": 374.28424072265625, "2022-01-12": 375.7685241699219, "2022-01-13": 366.36822509765625, "2022-01-14": 368.6479187011719, "2022-01-18": 359.4707946777344, "2022-01-19": 355.5224304199219, "2022-01-20": 350.90478515625, "2022-01-21": 341.17474365234375, "2022-01-24": 342.736572265625, "2022-01-25": 334.7914123535156, "2022-01-26": 334.267578125, "2022-01-27": 330.90130615234375, "2022-01-28": 341.2813720703125, "2022-01-31": 352.19500732421875, "2022-02-01": 354.59112548828125, "2022-02-02": 357.4723205566406, "2022-02-03": 342.97906494140625, "2022-02-04": 347.3056945800781, "2022-02-07": 344.51190185546875, "2022-02-08": 348.3824462890625, "2022-02-09": 355.7650146484375, "2022-02-10": 347.7131652832031, "2022-02-11": 336.68310546875, "2022-02-14": 337.1001892089844, "2022-02-15": 345.4819030761719, "2022-02-16": 345.3946228027344, "2022-02-17": 335.12127685546875, "2022-02-18": 331.299072265625, "2022-02-22": 327.9715576171875, "2022-02-23": 319.570556640625, "2022-02-24": 330.3095397949219, "2022-02-25": 335.4316711425781, "2022-02-28": 336.4309387207031, "2022-03-01": 331.2796630859375, "2022-03-02": 336.83831787109375, "2022-03-03": 332.0266418457031, "2022-03-04": 327.2149658203125, "2022-03-07": 315.1468811035156, "2022-03-08": 313.6820068359375, "2022-03-09": 324.9739685058594, "2022-03-10": 321.3652038574219, "2022-03-11": 314.7006530761719, "2022-03-14": 308.6569519042969, "2022-03-15": 318.3385009765625, "2022-03-16": 330.1446228027344, "2022-03-17": 334.1414794921875, "2022-03-18": 340.98065185546875, "2022-03-21": 340.0326232910156, "2022-03-22": 346.71533203125, "2022-03-23": 341.732421875, "2022-03-24": 349.3280029296875, "2022-03-25": 349.0365905761719, "2022-03-28": 354.43707275390625, "2022-03-29": 360.5367126464844, "2022-03-30": 356.55450439453125, "2022-03-31": 352.135009765625, "2022-04-01": 351.4649658203125, "2022-04-04": 358.7010498046875, "2022-04-05": 350.7364196777344, "2022-04-06": 343.1214904785156, "2022-04-07": 343.9373474121094, "2022-04-08": 339.1293029785156, "2022-04-11": 331.1064147949219, "2022-04-12": 329.7077331542969, "2022-04-13": 336.40966796875, "2022-04-14": 328.71697998046875, "2022-04-18": 328.9696044921875, "2022-04-19": 336.3222961425781, "2022-04-20": 331.41729736328125, "2022-04-21": 324.559814453125, "2022-04-22": 316.0610656738281, "2022-04-25": 320.1210632324219, "2022-04-26": 308.0380554199219, "2022-04-27": 307.6689758300781, "2022-04-28": 318.5960998535156, "2022-04-29": 304.2596740722656, "2022-05-02": 309.33966064453125, "2022-05-03": 309.66986083984375, "2022-05-04": 320.1405029296875, "2022-05-05": 304.01690673828125, "2022-05-06": 300.37451171875, "2022-05-09": 288.621826171875, "2022-05-10": 292.1282043457031, "2022-05-11": 283.4642333984375, "2022-05-12": 282.79388427734375, "2022-05-13": 293.2743225097656, "2022-05-16": 289.874755859375, "2022-05-17": 297.3829650878906, "2022-05-18": 282.7843017578125, "2022-05-19": 281.26904296875, "2022-05-20": 280.3948059082031, "2022-05-23": 285.0570983886719, "2022-05-24": 278.99615478515625, "2022-05-25": 282.90081787109375, "2022-05-26": 290.7391357421875, "2022-05-27": 300.2287292480469, "2022-05-31": 299.4323425292969, "2022-06-01": 297.2178039550781, "2022-06-02": 305.3572692871094, "2022-06-03": 297.4120178222656, "2022-06-06": 298.4027404785156, "2022-06-07": 300.9767150878906, "2022-06-08": 298.81072998046875, "2022-06-09": 290.8071594238281, "2022-06-10": 280.5502014160156, "2022-06-13": 267.5057067871094, "2022-06-14": 267.9913330078125, "2022-06-15": 274.68359375, "2022-06-16": 263.6011047363281, "2022-06-17": 266.8063659667969, "2022-06-21": 273.5378112792969, "2022-06-22": 273.1387634277344, "2022-06-23": 277.2066650390625, "2022-06-24": 286.70477294921875, "2022-06-27": 284.6026916503906, "2022-06-28": 275.9317626953125, "2022-06-29": 276.1846923828125, "2022-06-30": 272.7591857910156, "2022-07-01": 274.55963134765625, "2022-07-05": 279.260009765625, "2022-07-06": 281.0506286621094, "2022-07-07": 287.0648193359375, "2022-07-08": 287.42486572265625, "2022-07-11": 281.28424072265625, "2022-07-12": 278.55926513671875, "2022-07-13": 277.985107421875, "2022-07-14": 278.9778137207031, "2022-07-15": 284.03826904296875, "2022-07-18": 281.6344909667969, "2022-07-19": 290.29571533203125, "2022-07-20": 294.8988037109375, "2022-07-21": 299.1321105957031, "2022-07-22": 293.8866271972656, "2022-07-25": 292.21282958984375, "2022-07-26": 286.4710998535156, "2022-07-27": 298.57733154296875, "2022-07-28": 301.4967956542969, "2022-07-29": 306.9952392578125, "2022-08-01": 306.8103942871094, "2022-08-02": 305.8955993652344, "2022-08-03": 314.2259521484375, "2022-08-04": 315.69537353515625, "2022-08-05": 313.1164855957031, "2022-08-08": 312.1044006347656, "2022-08-09": 308.5717468261719, "2022-08-10": 317.184326171875, "2022-08-11": 315.3839111328125, "2022-08-12": 321.5246276855469, "2022-08-15": 324.1229248046875, "2022-08-16": 323.36395263671875, "2022-08-17": 319.67559814453125, "2022-08-18": 320.4443359375, "2022-08-19": 314.1966857910156, "2022-08-22": 305.9248046875, "2022-08-23": 305.6717529296875, "2022-08-24": 306.5574035644531, "2022-08-25": 311.97784423828125, "2022-08-26": 299.1904602050781, "2022-08-29": 296.2417297363281, "2022-08-30": 292.9427185058594, "2022-08-31": 291.2397155761719, "2022-09-01": 291.3660888671875, "2022-09-02": 287.2497253417969, "2022-09-06": 285.1866149902344, "2022-09-07": 290.94781494140625, "2022-09-08": 292.4561462402344, "2022-09-09": 298.849853515625, "2022-09-12": 302.4018859863281, "2022-09-13": 285.8191833496094, "2022-09-14": 288.0866394042969, "2022-09-15": 283.2888488769531, "2022-09-16": 281.55670166015625, "2022-09-19": 283.7492980957031, "2022-09-20": 281.487548828125, "2022-09-21": 276.4471740722656, "2022-09-22": 273.0447692871094, "2022-09-23": 268.59906005859375, "2022-09-26": 267.4877014160156, "2022-09-27": 267.594970703125, "2022-09-28": 272.9179382324219, "2022-09-29": 265.0503845214844, "2022-09-30": 260.5560302734375, "2022-10-03": 266.668701171875, "2022-10-04": 275.05303955078125, "2022-10-05": 274.9068298339844, "2022-10-06": 272.742431640625, "2022-10-07": 262.34991455078125, "2022-10-10": 259.7273254394531, "2022-10-11": 256.1592102050781, "2022-10-12": 256.0714111328125, "2022-10-13": 262.07684326171875, "2022-10-14": 254.19952392578125, "2022-10-17": 262.5936584472656, "2022-10-18": 264.670166015625, "2022-10-19": 263.7049865722656, "2022-10-20": 262.3595275878906, "2022-10-21": 268.5113830566406, "2022-10-24": 271.46527099609375, "2022-10-25": 277.080810546875, "2022-10-26": 270.95843505859375, "2022-10-27": 266.0252990722656, "2022-10-28": 274.1658630371094, "2022-10-31": 270.97796630859375, "2022-11-01": 268.2091369628906, "2022-11-02": 259.015625, "2022-11-03": 253.9558563232422, "2022-11-04": 258.04071044921875, "2022-11-07": 260.877685546875, "2022-11-08": 262.7788391113281, "2022-11-09": 256.71478271484375, "2022-11-10": 275.65740966796875, "2022-11-11": 280.73675537109375, "2022-11-14": 278.2799377441406, "2022-11-15": 282.13092041015625, "2022-11-16": 278.2799377441406, "2022-11-17": 277.665771484375, "2022-11-18": 277.6756591796875, "2022-11-21": 274.8190612792969, "2022-11-22": 278.7772216796875, "2022-11-23": 281.5751953125, "2022-11-25": 279.7228698730469, "2022-11-28": 275.618408203125, "2022-11-29": 273.5321350097656, "2022-11-30": 286.00128173828125, "2022-12-01": 286.352294921875, "2022-12-02": 285.211669921875, "2022-12-05": 280.4248046875, "2022-12-06": 274.6142883300781, "2022-12-07": 273.4931335449219, "2022-12-08": 276.7298889160156, "2022-12-09": 274.9652404785156, "2022-12-12": 278.4164733886719, "2022-12-13": 281.4093933105469, "2022-12-14": 279.32305908203125, "2022-12-15": 269.9444580078125, "2022-12-16": 267.3707275390625, "2022-12-19": 263.6131286621094, "2022-12-20": 263.4079284667969, "2022-12-21": 267.22900390625, "2022-12-22": 260.6911926269531, "2022-12-23": 261.27752685546875, "2022-12-27": 257.58349609375, "2022-12-28": 254.18270874023438, "2022-12-29": 260.3783874511719, "2022-12-30": 260.2221374511719, "2023-01-03": 258.46307373046875, "2023-01-04": 259.6943359375, "2023-01-05": 255.62896728515625, "2023-01-06": 262.6846618652344, "2023-01-09": 264.3852233886719, "2023-01-10": 266.6230773925781, "2023-01-11": 271.2356872558594, "2023-01-12": 272.7015075683594, "2023-01-13": 274.57794189453125, "2023-01-17": 275.13494873046875, "2023-01-18": 271.5581970214844, "2023-01-19": 268.8903503417969, "2023-01-20": 276.24896240234375, "2023-01-23": 282.3861083984375, "2023-01-24": 281.80950927734375, "2023-01-25": 281.18414306640625, "2023-01-26": 286.6664123535156, "2023-01-27": 289.52008056640625, "2023-01-30": 283.66632080078125, "2023-01-31": 287.9173583984375, "2023-02-01": 294.07403564453125, "2023-02-02": 304.62835693359375, "2023-02-03": 299.21435546875, "2023-02-06": 296.6833190917969, "2023-02-07": 302.83013916015625, "2023-02-08": 297.4455261230469, "2023-02-09": 294.81671142578125, "2023-02-10": 292.8817443847656, "2023-02-13": 297.5726318359375, "2023-02-14": 299.7713928222656, "2023-02-15": 302.0679016113281, "2023-02-16": 296.39984130859375, "2023-02-17": 294.3085632324219, "2023-02-21": 287.34075927734375, "2023-02-22": 287.5557861328125, "2023-02-23": 290.06732177734375, "2023-02-24": 285.21038818359375, "2023-02-27": 287.2527770996094, "2023-02-28": 286.8814392089844, "2023-03-01": 284.5751953125, "2023-03-02": 286.9302978515625, "2023-03-03": 292.8621826171875, "2023-03-06": 293.1944885253906, "2023-03-07": 289.5982971191406, "2023-03-08": 291.04461669921875, "2023-03-09": 286.001953125, "2023-03-10": 281.9854431152344, "2023-03-13": 284.07672119140625, "2023-03-14": 290.6047668457031, "2023-03-15": 292.1293640136719, "2023-03-16": 299.8300476074219, "2023-03-17": 298.41302490234375, "2023-03-20": 299.4720153808594, "2023-03-21": 303.7492370605469, "2023-03-22": 299.6188659667969, "2023-03-23": 303.1717834472656, "2023-03-24": 304.2875671386719, "2023-03-27": 302.2027893066406, "2023-03-28": 300.59765625, "2023-03-29": 306.0787048339844, "2023-03-30": 308.9758605957031, "2023-03-31": 314.1143493652344, "2023-04-03": 313.3509216308594, "2023-04-04": 312.2938537597656, "2023-04-05": 309.2107849121094, "2023-04-06": 311.29547119140625, "2023-04-10": 311.119384765625, "2023-04-11": 309.1226501464844, "2023-04-12": 306.3919372558594, "2023-04-13": 312.3916931152344, "2023-04-14": 311.8044738769531, "2023-04-17": 312.0686950683594, "2023-04-18": 312.0882873535156, "2023-04-19": 311.9414978027344, "2023-04-20": 309.56304931640625, "2023-04-21": 309.8860168457031, "2023-04-24": 309.2401428222656, "2023-04-25": 303.4067077636719, "2023-04-26": 305.24676513671875, "2023-04-27": 313.54669189453125, "2023-04-28": 315.709716796875, "2023-05-01": 315.3475341796875, "2023-05-02": 312.5972595214844, "2023-05-03": 310.5516052246094, "2023-05-04": 309.4554748535156, "2023-05-05": 316.03271484375, "2023-05-08": 316.8158264160156, "2023-05-09": 314.8092956542969, "2023-05-10": 318.2349548339844, "2023-05-11": 319.2724914550781, "2023-05-12": 318.1272277832031, "2023-05-15": 319.84991455078125, "2023-05-16": 320.2120056152344, "2023-05-17": 324.08795166015625, "2023-05-18": 330.1072998046875, "2023-05-19": 329.36346435546875, "2023-05-22": 330.4694519042969, "2023-05-23": 326.28033447265625, "2023-05-24": 324.6066589355469, "2023-05-25": 332.5052795410156, "2023-05-26": 341.00091552734375, "2023-05-30": 342.54742431640625, "2023-05-31": 340.59967041015625, "2023-06-01": 344.5342712402344, "2023-06-02": 347.1181945800781, "2023-06-05": 347.3629150390625, "2023-06-06": 347.3042297363281, "2023-06-07": 341.41204833984375, "2023-06-08": 345.65008544921875, "2023-06-09": 346.9713439941406, "2023-06-12": 352.8341369628906, "2023-06-13": 355.54534912109375, "2023-06-14": 358.1293029785156, "2023-06-15": 362.39666748046875, "2023-06-16": 360.1161804199219, "2023-06-20": 359.60064697265625, "2023-06-21": 354.7001647949219, "2023-06-22": 358.8851623535156, "2023-06-23": 355.327392578125, "2023-06-26": 350.5640563964844, "2023-06-27": 356.59173583984375, "2023-06-28": 357.2876281738281, "2023-06-29": 356.5721130371094, "2023-06-30": 362.0705261230469, "2023-07-03": 362.9232177734375, "2023-07-05": 362.9133605957031, "2023-07-06": 360.1494445800781, "2023-07-07": 358.95379638671875, "2023-07-10": 359.0714111328125, "2023-07-11": 360.8454284667969, "2023-07-12": 365.40289306640625, "2023-07-13": 371.60687255859375, "2023-07-14": 371.528564453125, "2023-07-17": 374.99798583984375, "2023-07-18": 378.06585693359375, "2023-07-19": 377.97760009765625, "2023-07-20": 369.26446533203125, "2023-07-21": 368.156982421875, "2023-07-24": 368.74505615234375, "2023-07-25": 371.24432373046875, "2023-07-26": 370.00933837890625, "2023-07-27": 369.1272277832031, "2023-07-28": 375.8508605957031, "2023-07-31": 376.0467834472656, "2023-08-01": 375.1745300292969, "2023-08-02": 366.9416198730469, "2023-08-03": 366.35357666015625, "2023-08-04": 364.638427734375, "2023-08-07": 367.72576904296875, "2023-08-08": 364.5992431640625, "2023-08-09": 360.5905456542969, "2023-08-10": 361.257080078125, "2023-08-11": 358.95379638671875, "2023-08-14": 362.9819641113281, "2023-08-15": 359.13018798828125, "2023-08-16": 355.327392578125, "2023-08-17": 351.4461975097656, "2023-08-18": 351.0050964355469, "2023-08-21": 356.6603088378906, "2023-08-22": 356.1507263183594, "2023-08-23": 361.7667236328125, "2023-08-24": 354.03369140625, "2023-08-25": 356.7779541015625, "2023-08-28": 359.46337890625, "2023-08-29": 367.3141174316406, "2023-08-30": 369.3625183105469, "2023-08-31": 370.4700622558594, "2023-09-01": 370.0780334472656, "2023-09-05": 370.5484619140625, "2023-09-06": 367.2846984863281, "2023-09-07": 364.6580505371094, "2023-09-08": 365.1676025390625, "2023-09-11": 369.4703063964844, "2023-09-12": 365.37353515625, "2023-09-13": 366.7652587890625, "2023-09-14": 369.7643737792969, "2023-09-15": 363.432861328125, "2023-09-18": 363.811767578125, "2023-09-19": 363.0362854003906, "2023-09-20": 357.8047790527344, "2023-09-21": 351.24822998046875, "2023-09-22": 351.29730224609375, "2023-09-25": 352.9658203125, "2023-09-26": 347.6656799316406, "2023-09-27": 348.4803161621094, "2023-09-28": 351.39544677734375, "2023-09-29": 351.650634765625, "2023-10-02": 354.5854187011719, "2023-10-03": 348.362548828125, "2023-10-04": 353.103271484375, "2023-10-05": 352.06292724609375, "2023-10-06": 357.96185302734375, "2023-10-09": 359.7874755859375, "2023-10-10": 361.7799987792969, "2023-10-11": 364.36138916015625, "2023-10-12": 363.09515380859375, "2023-10-13": 358.53106689453125, "2023-10-16": 362.5848083496094, "2023-10-17": 361.3971862792969, "2023-10-18": 356.65643310546875, "2023-10-19": 353.3192443847656, "2023-10-20": 348.04852294921875, "2023-10-23": 349.0987243652344, "2023-10-24": 352.49468994140625, "2023-10-25": 343.8672180175781, "2023-10-26": 337.3105773925781, "2023-10-27": 338.93011474609375, "2023-10-30": 342.7482604980469, "2023-10-31": 344.3873596191406, "2023-11-01": 350.3648681640625, "2023-11-02": 356.72515869140625, "2023-11-03": 360.9162292480469, "2023-11-06": 362.38848876953125, "2023-11-07": 365.8141174316406, "2023-11-08": 366.04962158203125, "2023-11-09": 363.2326354980469, "2023-11-10": 371.3988952636719, "2023-11-13": 370.2406311035156, "2023-11-14": 378.2107238769531, "2023-11-15": 378.495361328125, "2023-11-16": 378.8192443847656, "2023-11-17": 378.90765380859375, "2023-11-20": 383.5207214355469, "2023-11-21": 381.2926330566406, "2023-11-22": 382.8533630371094, "2023-11-24": 382.31341552734375, "2023-11-27": 381.9797668457031, "2023-11-28": 382.9809265136719, "2023-11-29": 382.6078796386719, "2023-11-30": 381.6460266113281, "2023-12-01": 382.7355041503906, "2023-12-04": 379.1824035644531, "2023-12-05": 380.13446044921875, "2023-12-06": 377.9358215332031, "2023-12-07": 383.2164306640625, "2023-12-08": 384.92431640625, "2023-12-11": 388.21240234375, "2023-12-12": 391.3042297363281, "2023-12-13": 396.2805480957031, "2023-12-14": 395.93701171875, "2023-12-15": 397.8509521484375, "2023-12-18": 400.3569030761719, "2023-12-19": 402.402587890625, "2023-12-20": 396.4229431152344, "2023-12-21": 401.0354919433594, "2023-12-22": 401.6354675292969, "2023-12-26": 404.0942077636719, "2023-12-27": 404.916748046875, "2023-12-28": 404.719970703125, "2023-12-29": 402.9684143066406, "2024-01-02": 396.1493225097656, "2024-01-03": 391.95745849609375, "2024-01-04": 389.94024658203125, "2024-01-05": 390.40277099609375, "2024-01-08": 398.4715576171875, "2024-01-09": 399.2587585449219, "2024-01-10": 401.9648132324219, "2024-01-11": 402.8011474609375, "2024-01-12": 403.0077819824219, "2024-01-16": 402.9684143066406, "2024-01-17": 400.6954040527344, "2024-01-18": 406.3829345703125, "2024-01-19": 414.44195556640625, "2024-01-22": 414.9831237792969, "2024-01-23": 416.7051086425781, "2024-01-24": 419.017578125, "2024-01-25": 419.5292053222656, "2024-01-26": 417.02984619140625, "2024-01-29": 421.3004150390625, "2024-01-30": 418.4960632324219, "2024-01-31": 410.29931640625, "2024-02-01": 415.1307678222656, "2024-02-02": 422.146728515625, "2024-02-05": 421.5956115722656, "2024-02-06": 420.7494201660156, "2024-02-07": 425.0790100097656, "2024-02-08": 425.86627197265625, "2024-02-09": 430.0580749511719, "2024-02-12": 428.3753967285156, "2024-02-13": 421.6940002441406, "2024-02-14": 426.2893371582031, "2024-02-15": 427.55865478515625, "2024-02-16": 423.6817321777344, "2024-02-20": 420.48370361328125, "2024-02-21": 418.8010559082031, "2024-02-22": 431.061767578125, "2024-02-23": 429.7923889160156, "2024-02-26": 429.5660095214844, "2024-02-27": 430.5992736816406, "2024-02-28": 428.3065185546875, "2024-02-29": 431.9768371582031, "2024-03-01": 438.4811096191406, "2024-03-04": 436.9165344238281, "2024-03-05": 429.0740051269531, "2024-03-06": 431.7701416015625, "2024-03-07": 438.32366943359375, "2024-03-08": 431.9964904785156, "2024-03-11": 430.39263916015625, "2024-03-12": 436.562255859375, "2024-03-13": 433.2068786621094, "2024-03-14": 432.1146240234375, "2024-03-15": 426.9781188964844, "2024-03-18": 431.0503845214844, "2024-03-19": 432.1243591308594, "2024-03-20": 437.2479553222656, "2024-03-21": 439.3170471191406, "2024-03-22": 439.81964111328125, "2024-03-25": 438.2234191894531, "2024-03-26": 436.8045959472656, "2024-03-27": 438.2923278808594, "2024-03-28": 437.4844055175781, "2024-04-01": 438.4106140136719, "2024-04-02": 434.6269836425781, "2024-04-03": 435.60247802734375, "2024-04-04": 428.94183349609375, "2024-04-05": 433.9964294433594, "2024-04-08": 434.1245422363281, "2024-04-09": 435.7305908203125, "2024-04-10": 431.9273376464844, "2024-04-11": 438.8244323730469, "2024-04-12": 431.82879638671875, "2024-04-15": 424.7247314453125, "2024-04-16": 424.76416015625, "2024-04-17": 419.5814514160156, "2024-04-18": 417.1871643066406, "2024-04-19": 408.5558776855469, "2024-04-22": 412.66461181640625, "2024-04-23": 418.8227844238281, "2024-04-24": 420.24163818359375, "2024-04-25": 418.2119140625, "2024-04-26": 424.66558837890625, "2024-04-29": 426.389892578125, "2024-04-30": 418.3498229980469, "2024-05-01": 415.324951171875, "2024-05-02": 420.6258850097656, "2024-05-03": 429.07977294921875, "2024-05-06": 433.77972412109375, "2024-05-07": 433.8486633300781, "2024-05-08": 433.59246826171875, "2024-05-09": 434.5382995605469, "2024-05-10": 435.5631408691406, "2024-05-13": 436.56805419921875, "2024-05-14": 439.37615966796875, "2024-05-15": 446.2437438964844, "2024-05-16": 445.3373107910156, "2024-05-17": 445.12054443359375, "2024-05-20": 448.2242126464844, "2024-05-21": 449.10113525390625, "2024-05-22": 449.0124206542969, "2024-05-23": 446.9925537109375, "2024-05-24": 451.219482421875, "2024-05-28": 452.9240417480469, "2024-05-29": 449.73175048828125, "2024-05-30": 444.91357421875, "2024-05-31": 444.0859069824219, "2024-06-03": 446.47039794921875, "2024-06-04": 447.692138671875, "2024-06-05": 456.717529296875, "2024-06-06": 456.5598449707031, "2024-06-07": 456.1558837890625, "2024-06-10": 457.9984130859375, "2024-06-11": 461.14154052734375, "2024-06-12": 467.181396484375, "2024-06-13": 469.7137145996094, "2024-06-14": 472.1473693847656, "2024-06-17": 477.93115234375, "2024-06-18": 478.078857421875, "2024-06-20": 474.3938903808594, "2024-06-21": 473.1227722167969, "2024-06-24": 467.7364807128906, "2024-06-25": 473.0853271484375, "2024-06-26": 474.06231689453125, "2024-06-27": 475.2860412597656, "2024-06-28": 472.81884765625, "2024-07-01": 475.5919494628906, "2024-07-02": 480.58551025390625, "2024-07-03": 484.59222412109375, "2024-07-05": 489.6449890136719, "2024-07-08": 490.8094787597656, "2024-07-09": 491.23382568359375, "2024-07-10": 496.3556823730469, "2024-07-11": 485.47052001953125, "2024-07-12": 488.32257080078125, "2024-07-15": 489.6351013183594, "2024-07-16": 489.8226013183594, "2024-07-17": 475.4439392089844, "2024-07-18": 473.1938781738281, "2024-07-19": 468.9996643066406, "2024-07-22": 475.9866943359375, "2024-07-23": 474.3089904785156, "2024-07-24": 457.2954406738281, "2024-07-25": 452.25250244140625, "2024-07-26": 456.890869140625, "2024-07-29": 457.80859375, "2024-07-30": 451.522216796875, "2024-07-31": 464.8844299316406, "2024-08-01": 453.624267578125, "2024-08-02": 442.85748291015625, "2024-08-05": 429.6531982421875, "2024-08-06": 433.758544921875, "2024-08-07": 429.06109619140625, "2024-08-08": 442.1864929199219, "2024-08-09": 444.4957275390625, "2024-08-12": 445.4530029296875, "2024-08-13": 456.50592041015625, "2024-08-14": 456.6539611816406, "2024-08-15": 468.1904602050781, "2024-08-16": 468.7923889160156, "2024-08-19": 474.9504699707031, "2024-08-20": 473.95379638671875, "2024-08-21": 476.1643371582031, "2024-08-22": 468.6148376464844, "2024-08-23": 473.6971435546875, "2024-08-26": 469.09832763671875, "2024-08-27": 470.4997253417969, "2024-08-28": 465.1607971191406, "2024-08-29": 464.4798278808594, "2024-08-30": 470.0162048339844, "2024-09-03": 455.7459716796875, "2024-09-04": 454.561767578125, "2024-09-05": 454.9861755371094, "2024-09-06": 442.79833984375, "2024-09-09": 448.4925231933594, "2024-09-10": 452.6374206542969, "2024-09-11": 462.466552734375, "2024-09-12": 467.0061950683594, "2024-09-13": 469.09832763671875, "2024-09-16": 467.0259704589844, "2024-09-17": 467.27264404296875, "2024-09-18": 465.24957275390625, "2024-09-19": 477.0130615234375, "2024-09-20": 476.1051330566406, "2024-09-23": 477.36712646484375, "2024-09-24": 479.66973876953125, "2024-09-25": 480.114501953125, "2024-09-26": 483.72161865234375, "2024-09-27": 481.0335693359375, "2024-09-30": 482.3381042480469, "2024-10-01": 475.6178894042969, "2024-10-02": 476.2899169921875, "2024-10-03": 475.9341735839844, "2024-10-04": 481.5968933105469, "2024-10-07": 476.43817138671875, "2024-10-08": 483.5535888671875, "2024-10-09": 487.3584289550781, "2024-10-10": 486.8049621582031, "2024-10-11": 487.56591796875, "2024-10-14": 491.6573486328125, "2024-10-15": 485.08538818359375, "2024-10-16": 485.1446838378906, "2024-10-17": 485.480712890625, "2024-10-18": 488.6628723144531, "2024-10-21": 489.6017150878906, "2024-10-22": 490.1354064941406, "2024-10-23": 482.6246337890625, "2024-10-24": 486.53814697265625, "2024-10-25": 489.5029602050781, "2024-10-28": 489.5820007324219, "2024-10-29": 494.2860412597656, "2024-10-30": 490.5505065917969, "2024-10-31": 478.16766357421875, "2024-11-01": 481.70556640625, "2024-11-04": 480.30224609375, "2024-11-05": 486.429443359375, "2024-11-06": 499.64239501953125, "2024-11-07": 507.5089111328125, "2024-11-08": 508.10198974609375, "2024-11-11": 507.8053894042969, "2024-11-12": 506.8863220214844, "2024-11-13": 506.2341003417969, "2024-11-14": 502.7159118652344, "2024-11-15": 490.7382507324219, "2024-11-18": 494.1476745605469, "2024-11-19": 497.5472717285156, "2024-11-20": 497.2607421875, "2024-11-21": 499.0494689941406, "2024-11-22": 499.8500061035156, "2024-11-25": 500.6405944824219, "2024-11-26": 503.3286437988281, "2024-11-27": 499.3657531738281, "2024-11-29": 503.7535705566406, "2024-12-02": 509.23834228515625, "2024-12-03": 510.79986572265625, "2024-12-04": 517.1148681640625, "2024-12-05": 515.681884765625, "2024-12-06": 520.2969970703125, "2024-12-09": 516.2451782226562, "2024-12-10": 514.4859619140625, "2024-12-11": 523.6964721679688, "2024-12-12": 520.3167114257812, "2024-12-13": 524.2993774414062, "2024-12-16": 531.8496704101562, "2024-12-17": 529.507568359375, "2024-12-18": 510.4045104980469, "2024-12-19": 508.13153076171875, "2024-12-20": 512.5687255859375, "2024-12-23": 517.5626220703125, "2024-12-24": 524.5806274414062, "2024-12-26": 524.2242431640625, "2024-12-27": 517.255859375, "2024-12-30": 510.3763427734375, "2024-12-31": 506.0408020019531, "2025-01-02": 505.05096435546875, "2025-01-03": 513.3162231445312, "2025-01-06": 519.215576171875, "2025-01-07": 509.95062255859375, "2025-01-08": 510.039794921875, "2025-01-10": 502.04180908203125, "2025-01-13": 500.4283447265625, "2025-01-14": 499.95318603515625, "2025-01-15": 511.4552307128906, "2025-01-16": 507.8719787597656, "2025-01-17": 516.444091796875, "2025-01-21": 519.4730834960938, "2025-01-22": 526.1148681640625, "2025-01-23": 527.2334594726562, "2025-01-24": 524.2539672851562, "2025-01-27": 508.9905700683594, "2025-01-28": 516.5133666992188, "2025-01-29": 515.5432739257812, "2025-01-30": 517.7408447265625, "2025-01-31": 516.9884643554688, "2025-02-03": 512.8508911132812, "2025-02-04": 519.1463012695312, "2025-02-05": 521.5022583007812, "2025-02-06": 524.2242431640625, "2025-02-07": 517.6121215820312, "2025-02-10": 523.8779296875, "2025-02-11": 522.630615234375, "2025-02-12": 522.9375, "2025-02-13": 530.4603881835938, "2025-02-14": 532.6875, "2025-02-18": 533.8951416015625, "2025-02-19": 534.0435791015625, "2025-02-20": 531.77685546875, "2025-02-21": 520.7401123046875, "2025-02-24": 514.5929565429688, "2025-02-25": 508.1094970703125, "2025-02-26": 509.33697509765625, "2025-02-27": 495.1920471191406, "2025-02-28": 503.0118408203125, "2025-03-03": 492.0046691894531, "2025-03-04": 490.5198974609375, "2025-03-05": 496.914306640625, "2025-03-06": 483.24456787109375, "2025-03-07": 486.798095703125, "2025-03-10": 467.93157958984375, "2025-03-11": 466.8130187988281, "2025-03-12": 472.07904052734375, "2025-03-13": 463.5860900878906, "2025-03-14": 474.7912292480469, "2025-03-17": 477.8696594238281, "2025-03-18": 469.72314453125, "2025-03-19": 476.00872802734375, "2025-03-20": 474.3952941894531, "2025-03-21": 475.959228515625, "2025-03-24": 486.4038391113281, "2025-03-25": 489.1795349121094, "2025-03-26": 480.1783447265625, "2025-03-27": 477.4422607421875, "2025-03-28": 464.87225341796875, "2025-03-31": 464.8524475097656, "2025-04-01": 468.599609375, "2025-04-02": 472.01971435546875, "2025-04-03": 446.7508239746094, "2025-04-04": 419.00360107421875, "2025-04-07": 420.0147399902344, "2025-04-08": 412.4509582519531, "2025-04-09": 461.957763671875, "2025-04-10": 442.30963134765625, "2025-04-11": 450.4583435058594, "2025-04-14": 453.5116271972656, "2025-04-15": 454.0172119140625, "2025-04-16": 440.3270568847656, "2025-04-17": 440.2477111816406, "2025-04-21": 429.3530578613281, "2025-04-22": 440.6243896484375, "2025-04-23": 450.6169738769531, "2025-04-24": 463.2960205078125, "2025-04-25": 468.4607849121094, "2025-04-28": 468.3121032714844, "2025-04-29": 471.4050598144531, "2025-04-30": 471.3456115722656, "2025-05-01": 477.5017395019531, "2025-05-02": 484.58966064453125, "2025-05-05": 481.71484375, "2025-05-06": 477.23406982421875, "2025-05-07": 479.1076965332031, "2025-05-08": 484.054443359375, "2025-05-09": 483.7371520996094, "2025-05-12": 503.4447021484375, "2025-05-13": 511.11761474609375, "2025-05-14": 514.1807250976562, "2025-05-15": 514.7457885742188, "2025-05-16": 516.9862670898438, "2025-05-19": 517.4818725585938, "2025-05-20": 515.7570190429688, "2025-05-21": 508.58966064453125, "2025-05-22": 509.5413513183594, "2025-05-23": 504.8226013183594, "2025-05-27": 516.6986694335938, "2025-05-28": 514.4087524414062, "2025-05-29": 515.4199829101562, "2025-05-30": 514.6070556640625, "2025-06-02": 518.6715087890625, "2025-06-03": 522.7260131835938, "2025-06-04": 524.1832275390625, "2025-06-05": 520.2377319335938, "2025-06-06": 525.3233032226562, "2025-06-09": 526.0966186523438, "2025-06-10": 529.5760498046875, "2025-06-11": 527.7916259765625, "2025-06-12": 529.0308837890625, "2025-06-13": 522.3889770507812, "2025-06-16": 529.6553344726562, "2025-06-17": 524.490478515625, "2025-06-18": 524.4013061523438, "2025-06-20": 522.2601928710938, "2025-06-23": 527.6301879882812, "2025-06-24": 535.69873046875, "2025-06-25": 537.0682983398438, "2025-06-26": 542.0899658203125, "2025-06-27": 543.9459228515625, "2025-06-30": 547.468994140625, "2025-07-01": 542.854248046875, "2025-07-02": 546.6353759765625, "2025-07-03": 552.0143432617188, "2025-07-07": 547.8560791015625, "2025-07-08": 548.163818359375, "2025-07-09": 552.0441284179688, "2025-07-10": 551.250244140625, "2025-07-11": 550.0097045898438, "2025-07-14": 552.0045166015625, "2025-07-15": 552.5106201171875, "2025-07-16": 553.0762939453125, "2025-07-17": 557.5521850585938, "2025-07-18": 557.0164184570312, "2025-07-21": 559.904296875, "2025-07-22": 557.0064086914062, "2025-07-23": 559.5469360351562, "2025-07-24": 560.7379150390625, "2025-07-25": 562.087646484375, "2025-07-28": 563.8442993164062, "2025-07-29": 562.9708862304688, "2025-07-30": 563.7251586914062, "2025-07-31": 560.7379150390625, "2025-08-01": 549.6920776367188, "2025-08-04": 559.8347778320312, "2025-08-05": 556.0337524414062, "2025-08-06": 563.0304565429688, "2025-08-07": 564.9359741210938, "2025-08-08": 570.2057495117188, "2025-08-11": 568.5186157226562, "2025-08-12": 575.6642456054688, "2025-08-13": 575.9519653320312, "2025-08-14": 575.5054321289062, "2025-08-15": 572.9747314453125, "2025-08-18": 572.7464599609375, "2025-08-19": 564.9757080078125, "2025-08-20": 561.6212768554688, "2025-08-21": 559.02099609375, "2025-08-22": 567.6452026367188, "2025-08-25": 566.0077514648438, "2025-08-26": 568.2803955078125, "2025-08-27": 569.15380859375, "2025-08-28": 572.7166137695312, "2025-08-29": 566.0872192382812, "2025-09-02": 561.34326171875, "2025-09-03": 565.7597045898438, "2025-09-04": 570.880615234375, "2025-09-05": 571.7044067382812, "2025-09-08": 574.4931640625, "2025-09-09": 576.1207885742188, "2025-09-10": 576.3093872070312, "2025-09-11": 579.6637573242188, "2025-09-12": 582.2241821289062, "2025-09-15": 587.206298828125, "2025-09-16": 586.7100830078125, "2025-09-17": 585.5390014648438, "2025-09-18": 590.8187866210938, "2025-09-19": 594.8182983398438, "2025-09-22": 598.339599609375, "2025-09-23": 594.365234375, "2025-09-24": 592.2786254882812, "2025-09-25": 589.7251586914062, "2025-09-26": 592.1494750976562, "2025-09-29": 594.8917846679688, "2025-09-30": 596.5213623046875, "2025-10-01": 599.3828735351562, "2025-10-02": 601.846923828125, "2025-10-03": 599.3132934570312, "2025-10-06": 603.8143310546875, "2025-10-07": 600.634765625, "2025-10-08": 607.5203857421875, "2025-10-09": 606.7850952148438, "2025-10-10": 585.7210083007812, "2025-10-13": 598.15087890625, "2025-10-14": 594.16650390625, "2025-10-15": 598.3594360351562, "2025-10-16": 596.143798828125, "2025-10-17": 600.0584716796875, "2025-10-20": 607.6197509765625, "2025-10-21": 607.460693359375, "2025-10-22": 601.6085205078125, "2025-10-23": 606.6658935546875, "2025-10-24": 613.14404296875, "2025-10-27": 624.0636596679688, "2025-10-28": 628.8626708984375, "2025-10-29": 631.6943359375, "2025-10-30": 622.0367431640625, "2025-10-31": 625.0372924804688, "2025-11-03": 628.028076171875, "2025-11-04": 615.2803344726562, "2025-11-05": 619.2844848632812, "2025-11-06": 607.748779296875, "2025-11-07": 605.8311767578125, "2025-11-10": 619.2347412109375, "2025-11-11": 617.58544921875, "2025-11-12": 617.0986328125, "2025-11-13": 604.4998168945312, "2025-11-14": 604.9568481445312, "2025-11-17": 599.7902221679688, "2025-11-18": 592.4873657226562, "2025-11-19": 596.0244750976562, "2025-11-20": 581.91552734375, "2025-11-21": 586.287353515625, "2025-11-24": 601.280517578125, "2025-11-25": 604.9866943359375, "2025-11-26": 610.3322143554688, "2025-11-28": 615.2803344726562, "2025-12-01": 613.213623046875, "2025-12-02": 618.0125732421875, "2025-12-03": 619.52294921875, "2025-12-04": 618.9465942382812, "2025-12-05": 621.4703369140625, "2025-12-08": 620.2780151367188, "2025-12-09": 621.0430908203125, "2025-12-10": 623.5867309570312, "2025-12-11": 621.5697631835938, "2025-12-12": 609.6863403320312, "2025-12-15": 606.6261596679688, "2025-12-16": 607.828369140625, "2025-12-17": 596.56103515625, "2025-12-18": 605.2052612304688, "2025-12-19": 613.0944213867188, "2025-12-22": 616.033203125, "2025-12-23": 618.9183349609375, "2025-12-24": 620.72900390625, "2025-12-26": 620.6891479492188, "2025-12-29": 617.6846923828125, "2025-12-30": 616.2520751953125, "2025-12-31": 611.1583251953125, "2026-01-02": 609.9744873046875, "2026-01-05": 614.8195190429688, "2026-01-06": 620.2216186523438, "2026-01-07": 620.818603515625, "2026-01-08": 617.2868041992188, "2026-01-09": 623.4351196289062, "2026-01-12": 623.9523315429688, "2026-01-13": 623.027099609375, "2026-01-14": 616.3713989257812, "2026-01-15": 618.590087890625, "2026-01-16": 618.0726318359375, "2026-01-20": 604.9404296875, "2026-01-21": 613.1183471679688, "2026-01-22": 617.5753173828125, "2026-01-23": 619.525146484375, "2026-01-26": 622.251220703125, "2026-01-27": 627.8920288085938, "2026-01-28": 629.9713134765625, "2026-01-29": 626.2007446289062, "2026-01-30": 618.6796264648438, "2026-02-02": 622.9276733398438, "2026-02-03": 613.3571166992188, "2026-02-04": 602.6422729492188, "2026-02-05": 593.967041015625, "2026-02-06": 606.5223388671875, "2026-02-09": 611.1682739257812, "2026-02-10": 608.3329467773438, "2026-02-11": 609.9645385742188, "2026-02-12": 597.5584716796875, "2026-02-13": 598.8318481445312, "2026-02-17": 598.215087890625, "2026-02-18": 602.6820068359375, "2026-02-19": 600.3739624023438, "2026-02-20": 605.6865844726562, "2026-02-23": 598.3245239257812, "2026-02-24": 604.75146484375, "2026-02-25": 613.5161743164062, "2026-02-26": 606.1143188476562, "2026-02-27": 604.17431640625, "2026-03-02": 604.9702758789062, "2026-03-03": 598.49365234375, "2026-03-04": 607.6165771484375, "2026-03-05": 605.7860107421875, "2026-03-06": 596.6729736328125, "2026-03-09": 604.6420288085938, "2026-03-10": 604.6519165039062, "2026-03-11": 604.5723266601562, "2026-03-12": 594.1958618164062, "2026-03-13": 590.6738891601562, "2026-03-16": 597.2998046875, "2026-03-17": 600.2147827148438, "2026-03-18": 591.8479614257812, "2026-03-19": 589.9776000976562, "2026-03-20": 579.0737915039062, "2026-03-23": 585.720947265625, "2026-03-24": 581.7164916992188, "2026-03-25": 585.5416259765625, "2026-03-26": 571.5659790039062, "2026-03-27": 560.3994750976562, "2026-03-30": 556.1161499023438, "2026-03-31": 574.9429321289062, "2026-04-01": 582.0452270507812, "2026-04-02": 582.712646484375, "2026-04-06": 586.218994140625, "2026-04-07": 586.3086547851562, "2026-04-08": 603.7408447265625, "2026-04-09": 607.824951171875, "2026-04-10": 608.7015380859375, "2026-04-13": 614.9970703125, "2026-04-14": 626.16357421875, "2026-04-15": 634.9295043945312, "2026-04-16": 637.987548828125, "2026-04-17": 646.3350830078125, "2026-04-20": 644.2830810546875, "2026-04-21": 641.8326416015625, "2026-04-22": 652.57080078125, "2026-04-23": 648.8952026367188, "2026-04-24": 661.3068237304688, "2026-04-27": 661.655517578125, "2026-04-28": 655.0014038085938, "2026-04-29": 659.005859375, "2026-04-30": 665.1519165039062, "2026-05-01": 671.537109375, "2026-05-04": 670.27197265625, "2026-05-05": 678.9681396484375, "2026-05-06": 693.0733032226562, "2026-05-07": 692.2464599609375, "2026-05-08": 708.4732666015625, "2026-05-11": 710.5253295898438, "2026-05-12": 704.4987182617188, "2026-05-13": 711.9398193359375, "2026-05-14": 717.0001220703125, "2026-05-15": 706.1821899414062, "2026-05-18": 703.14404296875, "2026-05-19": 698.8109130859375, "2026-05-20": 710.3859252929688, "2026-05-21": 711.7406005859375, "2026-05-22": 714.7588500976562, "2026-05-26": 727.4495239257812, "2026-05-27": 726.6226806640625, "2026-05-28": 732.7488403320312, "2026-05-29": 735.4483032226562, "2026-06-01": 739.8612060546875, "2026-06-02": 743.2678833007812, "2026-06-03": 741.3255004882812, "2026-06-04": 737.7394409179688, "2026-06-05": 702.3272094726562, "2026-06-08": 713.2945556640625, "2026-06-09": 705.0864868164062, "2026-06-10": 691.0012817382812, "2026-06-11": 714.3404541015625, "2026-06-12": 718.544189453125, "2026-06-15": 741.1162719726562, "2026-06-16": 727.0311279296875, "2026-06-17": 719.7095947265625, "2026-06-18": 737.7494506835938, "2026-06-22": 735.8975830078125, "2026-06-23": 711.6651611328125, "2026-06-24": 708.6436157226562, "2026-06-25": 714.3875732421875, "2026-06-26": 704.5550537109375, "2026-06-29": 722.0662231445312, "2026-06-30": 734.3519287109375, "2026-07-01": 723.153076171875, "2026-07-02": 710.6180419921875, "2026-07-06": 720.8096923828125, "2026-07-07": 707.4569091796875, "2026-07-08": 709.4613037109375, "2026-07-09": 721.2683715820312, "2026-07-10": 723.4921875, "2026-07-13": 709.760498046875, "2026-07-14": 717.6883544921875, "2026-07-15": 715.7437744140625, "2026-07-16": 703.9765625, "2026-07-17": 693.3961181640625, "2026-07-20": 694.1240844726562, "2026-07-21": 706.9981689453125, "2026-07-22": 703.38818359375, "2026-07-23": 690.0354614257812, "2026-07-24": 682.3269653320312, "2026-07-27": 680.2228393554688, "2026-07-28": 673.611328125, "2026-07-29": 659.8895263671875, "2026-07-30": 681.6488647460938, "2026-07-31": 686.0765380859375, "2026-08-03": 698.1229248046875, "2026-08-04": 721.8367309570312, "2026-08-05": 715.3049926757812, "2026-08-06": 712.6624145507812, "2026-08-07": 721.0191040039062, "2026-08-10": 718.8650512695312, "2026-08-11": 716.4517822265625, "2026-08-12": 721.6871948242188, "2026-08-13": 730.0339965820312, "2026-08-14": 729.0367431640625, "2026-08-17": 727.8400268554688, "2026-08-18": 715.514404296875, "2026-08-19": 714.0884399414062, "2026-08-20": 708.9526977539062, "2026-08-21": 711.4557495117188, "2026-08-24": 704.3555908203125, "2026-08-25": 708.7432861328125, "2026-08-26": 709.3914794921875, "2026-08-27": 719.1043701171875, "2026-08-28": 714.4374389648438, "2026-08-31": 714.7665405273438, "2026-09-01": 705.671875, "2026-09-02": 707.2673950195312, "2026-09-03": 715.6740112304688, "2026-09-04": 716.96044921875, "2026-09-08": 716.362060546875, "2026-09-09": 714.3177490234375, "2026-09-10": 706.718994140625, "2026-09-11": 712.8917236328125, "2026-09-14": 707.2075805664062, "2026-09-15": 702.5804443359375, "2026-09-16": 702.7599487304688, "2026-09-17": 714.926025390625, "2026-09-18": 719.4434814453125, "2026-09-21": 740.17822265625, "2026-09-22": 746.1578369140625, "2026-09-23": 739.9187622070312, "2026-09-24": 739.8088989257812, "2026-09-25": 743.2030029296875, "2026-09-28": 735.2468872070312, "2026-09-29": 736.6444091796875, "2026-09-30": 738.4812622070312, "2026-10-01": 740.7373046875, "2026-10-02": 748.274169921875, "2026-10-05": 754.8826293945312, "2026-10-06": 758.3365478515625, "2026-10-07": 756.409912109375, "2026-10-08": 746.2776489257812, "2026-10-09": 749.9612426757812, "2026-10-12": 744.7402954101562, "2026-10-13": 742.2745971679688, "2026-10-14": 727.6801147460938, "2026-10-15": 726.7317504882812, "2026-10-16": 708.5634155273438, "2026-10-19": 717.1085205078125, "2026-10-20": 716.3798217773438, "2026-10-21": 723.9366455078125, "2026-10-22": 703.24267578125, "2026-10-23": 703.1728515625, "2026-10-26": 710.9592895507812, "2026-10-27": 719.9934692382812, "2026-10-28": 724.3458862304688, "2026-10-29": 714.0938110351562, "2026-10-30": 689.2870483398438, "2026-11-02": 679.9035034179688, "2026-11-03": 684.086181640625, "2026-11-04": 690.7445678710938, "2026-11-05": 645.9227294921875, "2026-11-06": 654.9569702148438, "2026-11-09": 678.1664428710938, "2026-11-10": 673.58447265625, "2026-11-11": 689.1773071289062, "2026-11-12": 686.9711303710938, "2026-11-13": 678.70556640625, "2026-11-16": 660.59716796875, "2026-11-17": 655.8055419921875, "2026-11-18": 658.361083984375, "2026-11-19": 643.916259765625, "2026-11-20": 607.3900146484375, "2026-11-23": 649.8958740234375, "2026-11-24": 636.9883422851562, "2026-11-25": 632.8256225585938, "2026-11-27": 649.8558959960938, "2026-11-30": 657.00341796875, "2026-12-01": 668.8427734375, "2026-12-02": 665.0993041992188, "2026-12-03": 670.989013671875, "2026-12-04": 653.2698974609375, "2026-12-07": 643.0377807617188, "2026-12-08": 648.5980834960938, "2026-12-09": 652.5512084960938, "2026-12-10": 631.4979248046875, "2026-12-11": 639.4540405273438, "2026-12-14": 630.6993408203125, "2026-12-15": 625.4385375976562, "2026-12-16": 637.826904296875, "2026-12-17": 666.2273559570312, "2026-12-18": 676.7190551757812, "2026-12-21": 677.989990234375, "2026-12-22": 669.1900024414062, "2026-12-23": 677.260009765625, "2026-12-24": 680.8400268554688}, "SPY": {"2021-12-27": 446.4949645996094, "2021-12-28": 446.130126953125, "2021-12-29": 446.7008056640625, "2021-12-30": 445.4658508300781, "2021-12-31": 444.34326171875, "2022-01-03": 446.9159851074219, "2022-01-04": 446.7662658691406, "2022-01-05": 438.1874694824219, "2022-01-06": 437.7757568359375, "2022-01-07": 436.0450744628906, "2022-01-10": 435.50250244140625, "2022-01-11": 439.4691162109375, "2022-01-12": 440.6571960449219, "2022-01-13": 434.5855712890625, "2022-01-14": 434.7633056640625, "2022-01-18": 427.0637512207031, "2022-01-19": 422.6294250488281, "2022-01-20": 417.9516906738281, "2022-01-21": 409.7470397949219, "2022-01-24": 411.4870910644531, "2022-01-25": 406.46331787109375, "2022-01-26": 405.4436340332031, "2022-01-27": 403.4415283203125, "2022-01-28": 413.461181640625, "2022-01-31": 420.9080505371094, "2022-02-01": 423.7520751953125, "2022-02-02": 427.868408203125, "2022-02-03": 417.8114318847656, "2022-02-04": 419.7760009765625, "2022-02-07": 418.4288635253906, "2022-02-08": 421.8716125488281, "2022-02-09": 428.0461730957031, "2022-02-10": 420.3559875488281, "2022-02-11": 412.0671081542969, "2022-02-14": 410.719970703125, "2022-02-15": 417.3436279296875, "2022-02-16": 417.8114318847656, "2022-02-17": 408.8863220214844, "2022-02-18": 406.23876953125, "2022-02-22": 401.8791809082031, "2022-02-23": 394.7503662109375, "2022-02-24": 400.6910095214844, "2022-02-25": 409.5318298339844, "2022-02-28": 408.4840393066406, "2022-03-01": 402.2627868652344, "2022-03-02": 409.6628723144531, "2022-03-03": 407.62335205078125, "2022-03-04": 404.3115234375, "2022-03-07": 392.39276123046875, "2022-03-08": 389.41778564453125, "2022-03-09": 399.8583984375, "2022-03-10": 398.0528869628906, "2022-03-11": 392.9915771484375, "2022-03-14": 390.1194152832031, "2022-03-15": 398.69830322265625, "2022-03-16": 407.5391540527344, "2022-03-17": 412.6378479003906, "2022-03-18": 417.1573486328125, "2022-03-21": 417.0354309082031, "2022-03-22": 421.9153137207031, "2022-03-23": 416.4817199707031, "2022-03-24": 422.7598571777344, "2022-03-25": 424.82452392578125, "2022-03-28": 427.84625244140625, "2022-03-29": 433.1391296386719, "2022-03-30": 430.4645690917969, "2022-03-31": 423.83917236328125, "2022-04-01": 425.0403137207031, "2022-04-04": 428.6814880371094, "2022-04-05": 423.2666320800781, "2022-04-06": 419.03424072265625, "2022-04-07": 421.1457824707031, "2022-04-08": 420.0196228027344, "2022-04-11": 412.8406066894531, "2022-04-12": 411.3109130859375, "2022-04-13": 416.0218811035156, "2022-04-14": 410.8416442871094, "2022-04-18": 411.010498046875, "2022-04-19": 417.6453552246094, "2022-04-20": 417.3356628417969, "2022-04-21": 411.0950622558594, "2022-04-22": 399.8149108886719, "2022-04-25": 402.1329040527344, "2022-04-26": 390.48681640625, "2022-04-27": 391.5846862792969, "2022-04-28": 401.4760437011719, "2022-04-29": 386.6391296386719, "2022-05-02": 388.96649169921875, "2022-05-03": 390.7496032714844, "2022-05-04": 402.6490783691406, "2022-05-05": 388.3377685546875, "2022-05-06": 386.0198059082031, "2022-05-09": 373.6605224609375, "2022-05-10": 374.5238952636719, "2022-05-11": 368.5741882324219, "2022-05-12": 368.1893615722656, "2022-05-13": 376.9920349121094, "2022-05-16": 375.4623107910156, "2022-05-17": 383.1856994628906, "2022-05-18": 367.7388610839844, "2022-05-19": 365.4866638183594, "2022-05-20": 365.64617919921875, "2022-05-23": 372.4873352050781, "2022-05-24": 369.6439514160156, "2022-05-25": 372.9097900390625, "2022-05-26": 380.3609619140625, "2022-05-27": 389.69854736328125, "2022-05-31": 387.5119323730469, "2022-06-01": 384.3775634765625, "2022-06-02": 391.6974182128906, "2022-06-03": 385.26904296875, "2022-06-06": 386.442138671875, "2022-06-07": 390.1488952636719, "2022-06-08": 385.9071350097656, "2022-06-09": 376.7292175292969, "2022-06-10": 365.8057556152344, "2022-06-13": 351.9167175292969, "2022-06-14": 350.8562927246094, "2022-06-15": 355.85821533203125, "2022-06-16": 344.0807800292969, "2022-06-17": 344.8224182128906, "2022-06-21": 353.5029296875, "2022-06-22": 352.86199951171875, "2022-06-23": 356.3208923339844, "2022-06-24": 367.6497802734375, "2022-06-27": 366.24542236328125, "2022-06-28": 358.76202392578125, "2022-06-29": 358.4698181152344, "2022-06-30": 355.5574951171875, "2022-07-01": 359.318115234375, "2022-07-05": 359.9966735839844, "2022-07-06": 361.21246337890625, "2022-07-07": 366.6224365234375, "2022-07-08": 366.3208923339844, "2022-07-11": 362.13623046875, "2022-07-12": 358.93170166015625, "2022-07-13": 357.04669189453125, "2022-07-14": 356.1795654296875, "2022-07-15": 362.984375, "2022-07-18": 359.9872741699219, "2022-07-19": 369.71392822265625, "2022-07-20": 372.0700988769531, "2022-07-21": 375.85894775390625, "2022-07-22": 372.3717041015625, "2022-07-25": 372.8240966796875, "2022-07-26": 368.4132080078125, "2022-07-27": 377.9795837402344, "2022-07-28": 382.7203063964844, "2022-07-29": 388.2998962402344, "2022-08-01": 387.1500244140625, "2022-08-02": 384.5959167480469, "2022-08-03": 390.6184387207031, "2022-08-04": 390.3546142578125, "2022-08-05": 389.6948547363281, "2022-08-08": 389.2424621582031, "2022-08-09": 387.6968078613281, "2022-08-10": 395.8399353027344, "2022-08-11": 395.8399353027344, "2022-08-12": 402.54107666015625, "2022-08-15": 404.1999206542969, "2022-08-16": 404.9915771484375, "2022-08-17": 402.1169128417969, "2022-08-18": 403.2856140136719, "2022-08-19": 397.8663024902344, "2022-08-22": 389.5817565917969, "2022-08-23": 388.6393127441406, "2022-08-24": 389.8832702636719, "2022-08-25": 395.3874816894531, "2022-08-26": 382.0040283203125, "2022-08-29": 379.4781799316406, "2022-08-30": 375.3122863769531, "2022-08-31": 372.45654296875, "2022-09-01": 373.62518310546875, "2022-09-02": 369.685546875, "2022-09-06": 368.2906799316406, "2022-09-07": 374.9070129394531, "2022-09-08": 377.3575744628906, "2022-09-09": 383.21990966796875, "2022-09-12": 387.33856201171875, "2022-09-13": 370.4960632324219, "2022-09-14": 371.909912109375, "2022-09-15": 367.6875, "2022-09-16": 364.8824768066406, "2022-09-19": 367.7121276855469, "2022-09-20": 363.4912414550781, "2022-09-21": 357.1506652832031, "2022-09-22": 354.1506042480469, "2022-09-23": 348.21685791015625, "2022-09-26": 344.7721252441406, "2022-09-27": 343.8919677734375, "2022-09-28": 350.6585388183594, "2022-09-29": 343.3336181640625, "2022-09-30": 338.0244140625, "2022-10-03": 346.9486999511719, "2022-10-04": 357.6994323730469, "2022-10-05": 356.8666076660156, "2022-10-06": 353.185302734375, "2022-10-07": 343.3336181640625, "2022-10-10": 340.712158203125, "2022-10-11": 338.554443359375, "2022-10-12": 337.43768310546875, "2022-10-13": 346.343017578125, "2022-10-14": 338.4503173828125, "2022-10-17": 347.1474914550781, "2022-10-18": 351.2263488769531, "2022-10-19": 348.7373962402344, "2022-10-20": 345.8130187988281, "2022-10-21": 354.2168273925781, "2022-10-24": 358.55126953125, "2022-10-25": 364.27679443359375, "2022-10-26": 361.5323181152344, "2022-10-27": 359.60174560546875, "2022-10-28": 368.1568603515625, "2022-10-31": 365.49755859375, "2022-11-01": 363.898193359375, "2022-11-02": 354.7657470703125, "2022-11-03": 351.11273193359375, "2022-11-04": 356.1663818359375, "2022-11-07": 359.57330322265625, "2022-11-08": 361.51336669921875, "2022-11-09": 354.0654296875, "2022-11-10": 373.52276611328125, "2022-11-11": 377.13787841796875, "2022-11-14": 373.9297180175781, "2022-11-15": 377.11895751953125, "2022-11-16": 374.2419738769531, "2022-11-17": 373.09686279296875, "2022-11-18": 374.7909240722656, "2022-11-21": 373.4281311035156, "2022-11-22": 378.4533996582031, "2022-11-23": 380.8382873535156, "2022-11-25": 380.7530212402344, "2022-11-28": 374.6773376464844, "2022-11-29": 374.0338439941406, "2022-11-30": 385.8160705566406, "2022-12-01": 385.5322570800781, "2022-12-02": 385.08746337890625, "2022-12-05": 378.1600036621094, "2022-12-06": 372.7088928222656, "2022-12-07": 372.0748291015625, "2022-12-08": 374.9896545410156, "2022-12-09": 372.1883850097656, "2022-12-12": 377.5543212890625, "2022-12-13": 380.41241455078125, "2022-12-14": 377.98016357421875, "2022-12-15": 368.734130859375, "2022-12-16": 364.380859375, "2022-12-19": 361.2909851074219, "2022-12-20": 361.785400390625, "2022-12-21": 367.1949768066406, "2022-12-22": 361.9565124511719, "2022-12-23": 364.0386047363281, "2022-12-27": 362.6029968261719, "2022-12-28": 358.09661865234375, "2022-12-29": 364.5424499511719, "2022-12-30": 363.58221435546875, "2023-01-03": 362.0516052246094, "2023-01-04": 364.8466796875, "2023-01-05": 360.6825256347656, "2023-01-06": 368.9537048339844, "2023-01-09": 368.74456787109375, "2023-01-10": 371.33056640625, "2023-01-11": 376.0270690917969, "2023-01-12": 377.3961486816406, "2023-01-13": 378.8602600097656, "2023-01-17": 378.16619873046875, "2023-01-18": 372.1956787109375, "2023-01-19": 369.4861755371094, "2023-01-20": 376.369384765625, "2023-01-23": 380.88525390625, "2023-01-24": 380.4764404296875, "2023-01-25": 380.6190490722656, "2023-01-26": 384.80218505859375, "2023-01-27": 385.68634033203125, "2023-01-30": 380.8472900390625, "2023-01-31": 386.4469909667969, "2023-02-01": 390.5540771484375, "2023-02-02": 396.2392883300781, "2023-02-03": 392.0277404785156, "2023-02-06": 389.6318359375, "2023-02-07": 394.72772216796875, "2023-02-08": 390.4114074707031, "2023-02-09": 387.0269470214844, "2023-02-10": 387.9300842285156, "2023-02-13": 392.4839782714844, "2023-02-14": 392.3033752441406, "2023-02-15": 393.5773620605469, "2023-02-16": 388.158203125, "2023-02-17": 387.1885070800781, "2023-02-21": 379.421142578125, "2023-02-22": 378.89825439453125, "2023-02-23": 380.91375732421875, "2023-02-24": 376.8447570800781, "2023-02-27": 378.1282043457031, "2023-02-28": 376.7306213378906, "2023-03-01": 375.2855529785156, "2023-03-02": 378.2042541503906, "2023-03-03": 384.2698059082031, "2023-03-06": 384.5360107421875, "2023-03-07": 378.6415710449219, "2023-03-08": 379.259521484375, "2023-03-09": 372.2622985839844, "2023-03-10": 366.8907165527344, "2023-03-13": 366.3677978515625, "2023-03-14": 372.4239196777344, "2023-03-15": 370.09466552734375, "2023-03-16": 376.58807373046875, "2023-03-17": 372.1847229003906, "2023-03-20": 375.7635192871094, "2023-03-21": 380.69744873046875, "2023-03-22": 374.2078857421875, "2023-03-23": 375.2195129394531, "2023-03-24": 377.6817932128906, "2023-03-27": 378.3879089355469, "2023-03-28": 377.53863525390625, "2023-03-29": 383.02606201171875, "2023-03-30": 385.268798828125, "2023-03-31": 390.69891357421875, "2023-04-03": 392.1877746582031, "2023-04-04": 390.0118408203125, "2023-04-05": 388.99072265625, "2023-04-06": 390.50811767578125, "2023-04-10": 390.9089050292969, "2023-04-11": 391.013916015625, "2023-04-12": 389.42010498046875, "2023-04-13": 394.59271240234375, "2023-04-14": 393.6287841796875, "2023-04-17": 395.041259765625, "2023-04-18": 395.2989196777344, "2023-04-19": 395.23211669921875, "2023-04-20": 393.0752868652344, "2023-04-21": 393.3806457519531, "2023-04-24": 393.79107666015625, "2023-04-25": 387.54010009765625, "2023-04-26": 385.8985900878906, "2023-04-27": 393.5811462402344, "2023-04-28": 396.94036865234375, "2023-05-01": 396.5395812988281, "2023-05-02": 392.0827331542969, "2023-05-03": 389.39154052734375, "2023-05-04": 386.6334228515625, "2023-05-05": 393.79107666015625, "2023-05-08": 393.8959655761719, "2023-05-09": 392.16864013671875, "2023-05-10": 394.00103759765625, "2023-05-11": 393.31390380859375, "2023-05-12": 392.79852294921875, "2023-05-15": 394.1537170410156, "2023-05-16": 391.5197448730469, "2023-05-17": 396.2723693847656, "2023-05-18": 400.0896911621094, "2023-05-19": 399.5075378417969, "2023-05-22": 399.6698303222656, "2023-05-23": 395.18438720703125, "2023-05-24": 392.3214416503906, "2023-05-25": 395.71881103515625, "2023-05-26": 400.8436584472656, "2023-05-30": 400.9963073730469, "2023-05-31": 398.77276611328125, "2023-06-01": 402.5614318847656, "2023-06-02": 408.38299560546875, "2023-06-05": 407.60040283203125, "2023-06-06": 408.488037109375, "2023-06-07": 407.0754699707031, "2023-06-08": 409.5377197265625, "2023-06-09": 410.2725524902344, "2023-06-12": 413.9945068359375, "2023-06-13": 416.72393798828125, "2023-06-14": 417.2201843261719, "2023-06-15": 422.3927307128906, "2023-06-16": 420.9540100097656, "2023-06-20": 418.77001953125, "2023-06-21": 416.6242980957031, "2023-06-22": 418.12823486328125, "2023-06-23": 414.9671630859375, "2023-06-26": 413.271728515625, "2023-06-27": 417.8025207519531, "2023-06-28": 418.01336669921875, "2023-06-29": 419.66082763671875, "2023-06-30": 424.6131286621094, "2023-07-03": 425.10162353515625, "2023-07-05": 424.4695129394531, "2023-07-06": 421.1455383300781, "2023-07-07": 420.08233642578125, "2023-07-10": 421.1455383300781, "2023-07-11": 423.8276062011719, "2023-07-12": 427.2377624511719, "2023-07-13": 430.6286926269531, "2023-07-14": 430.3604431152344, "2023-07-17": 431.85479736328125, "2023-07-18": 435.0636901855469, "2023-07-19": 436.0312194824219, "2023-07-20": 433.13836669921875, "2023-07-21": 433.13836669921875, "2023-07-24": 435.0733337402344, "2023-07-25": 436.2610778808594, "2023-07-26": 436.328125, "2023-07-27": 433.4352111816406, "2023-07-28": 437.6787414550781, "2023-07-31": 438.5121765136719, "2023-08-01": 437.2572326660156, "2023-08-02": 431.1746520996094, "2023-08-03": 429.93902587890625, "2023-08-04": 427.9945068359375, "2023-08-07": 431.7302551269531, "2023-08-08": 429.85272216796875, "2023-08-09": 426.9791259765625, "2023-08-10": 427.13232421875, "2023-08-11": 426.88330078125, "2023-08-14": 429.23974609375, "2023-08-15": 424.23956298828125, "2023-08-16": 421.12640380859375, "2023-08-17": 417.91748046875, "2023-08-18": 418.1186218261719, "2023-08-21": 420.8390197753906, "2023-08-22": 419.6991882324219, "2023-08-23": 424.3736267089844, "2023-08-24": 418.4922180175781, "2023-08-25": 421.4425354003906, "2023-08-28": 424.1150817871094, "2023-08-29": 430.24554443359375, "2023-08-30": 432.01763916015625, "2023-08-31": 431.3853759765625, "2023-09-01": 432.1899719238281, "2023-09-05": 430.3221740722656, "2023-09-06": 427.4292907714844, "2023-09-07": 426.11700439453125, "2023-09-08": 426.7588195800781, "2023-09-11": 429.5654296875, "2023-09-12": 427.2090148925781, "2023-09-13": 427.7071838378906, "2023-09-14": 431.3949279785156, "2023-09-15": 426.1973876953125, "2023-09-18": 426.4473571777344, "2023-09-19": 425.56292724609375, "2023-09-20": 421.6506042480469, "2023-09-21": 414.6814270019531, "2023-09-22": 413.7490234375, "2023-09-25": 415.48883056640625, "2023-09-26": 409.3848571777344, "2023-09-27": 409.5482482910156, "2023-09-28": 411.9225769042969, "2023-09-29": 410.9228515625, "2023-10-02": 410.7594299316406, "2023-10-03": 405.2610168457031, "2023-10-04": 408.2120361328125, "2023-10-05": 408.0582580566406, "2023-10-06": 412.903076171875, "2023-10-09": 415.5465393066406, "2023-10-10": 417.7093505859375, "2023-10-11": 419.42047119140625, "2023-10-12": 416.8635559082031, "2023-10-13": 414.7871398925781, "2023-10-16": 419.15130615234375, "2023-10-17": 419.1321105957031, "2023-10-18": 413.5470886230469, "2023-10-19": 409.9135437011719, "2023-10-20": 404.8764953613281, "2023-10-23": 404.17474365234375, "2023-10-24": 407.22198486328125, "2023-10-25": 401.37744140625, "2023-10-26": 396.57110595703125, "2023-10-27": 394.7735290527344, "2023-10-30": 399.493408203125, "2023-10-31": 402.0022277832031, "2023-11-01": 406.28955078125, "2023-11-02": 414.0758361816406, "2023-11-03": 417.8536071777344, "2023-11-06": 418.8148498535156, "2023-11-07": 420.0068359375, "2023-11-08": 420.31439208984375, "2023-11-09": 417.0364685058594, "2023-11-10": 423.5443115234375, "2023-11-13": 423.1405944824219, "2023-11-14": 431.3498229980469, "2023-11-15": 432.2630310058594, "2023-11-16": 432.7916564941406, "2023-11-17": 433.3300476074219, "2023-11-20": 436.6656494140625, "2023-11-21": 435.7139587402344, "2023-11-22": 437.3962097167969, "2023-11-24": 437.665283203125, "2023-11-27": 436.8771057128906, "2023-11-28": 437.30963134765625, "2023-11-29": 437.0020751953125, "2023-11-30": 438.7226867675781, "2023-12-01": 441.31817626953125, "2023-12-04": 439.00152587890625, "2023-12-05": 438.9149475097656, "2023-12-06": 437.1462097167969, "2023-12-07": 440.4818420410156, "2023-12-08": 442.3756103515625, "2023-12-11": 444.0961608886719, "2023-12-12": 446.12445068359375, "2023-12-13": 452.27655029296875, "2023-12-14": 453.7281188964844, "2023-12-15": 452.9810485839844, "2023-12-18": 455.52911376953125, "2023-12-19": 458.2991638183594, "2023-12-20": 451.9484558105469, "2023-12-21": 456.233642578125, "2023-12-22": 457.15057373046875, "2023-12-26": 459.0809020996094, "2023-12-27": 459.91094970703125, "2023-12-28": 460.08465576171875, "2023-12-29": 458.75274658203125, "2024-01-02": 456.1854248046875, "2024-01-03": 452.45989990234375, "2024-01-04": 451.0024108886719, "2024-01-05": 451.6202392578125, "2024-01-08": 458.0675048828125, "2024-01-09": 457.3725891113281, "2024-01-10": 459.959228515625, "2024-01-11": 459.75653076171875, "2024-01-12": 460.0749816894531, "2024-01-16": 458.3860168457031, "2024-01-17": 455.8379821777344, "2024-01-18": 459.89166259765625, "2024-01-19": 465.6247253417969, "2024-01-22": 466.6092224121094, "2024-01-23": 467.9701232910156, "2024-01-24": 468.4816589355469, "2024-01-25": 471.0296325683594, "2024-01-26": 470.4312744140625, "2024-01-29": 474.1567687988281, "2024-01-30": 473.7900695800781, "2024-01-31": 466.05908203125, "2024-02-01": 472.15887451171875, "2024-02-02": 477.1295166015625, "2024-02-05": 475.3921813964844, "2024-02-06": 476.7723693847656, "2024-02-07": 480.7489013671875, "2024-02-08": 480.9612121582031, "2024-02-09": 483.74090576171875, "2024-02-12": 483.5285339355469, "2024-02-13": 476.8689270019531, "2024-02-14": 481.20245361328125, "2024-02-15": 484.522705078125, "2024-02-16": 482.1097412109375, "2024-02-20": 479.4555969238281, "2024-02-21": 479.889892578125, "2024-02-22": 489.82147216796875, "2024-02-23": 490.15924072265625, "2024-02-26": 488.3640441894531, "2024-02-27": 489.2712707519531, "2024-02-28": 488.6246337890625, "2024-02-29": 490.3812255859375, "2024-03-01": 494.9850769042969, "2024-03-04": 494.4542236328125, "2024-03-05": 489.5125732421875, "2024-03-06": 491.9930419921875, "2024-03-07": 496.8768005371094, "2024-03-08": 493.89447021484375, "2024-03-11": 493.4697570800781, "2024-03-12": 498.77825927734375, "2024-03-13": 497.9963684082031, "2024-03-14": 497.011962890625, "2024-03-15": 493.5990905761719, "2024-03-18": 496.53265380859375, "2024-03-19": 499.2919921875, "2024-03-20": 503.9100646972656, "2024-03-21": 505.5753479003906, "2024-03-22": 504.61688232421875, "2024-03-25": 503.22271728515625, "2024-03-26": 502.2931823730469, "2024-03-27": 506.5144348144531, "2024-03-28": 506.4176025390625, "2024-04-01": 505.53662109375, "2024-04-02": 502.3223876953125, "2024-04-03": 502.8741455078125, "2024-04-04": 496.7359924316406, "2024-04-05": 501.92535400390625, "2024-04-08": 502.2060852050781, "2024-04-09": 502.7870178222656, "2024-04-10": 497.7525939941406, "2024-04-11": 501.509033203125, "2024-04-12": 494.586669921875, "2024-04-15": 488.3905029296875, "2024-04-16": 487.49969482421875, "2024-04-17": 484.614501953125, "2024-04-18": 483.6173400878906, "2024-04-19": 479.3962097167969, "2024-04-22": 483.8110656738281, "2024-04-23": 489.55218505859375, "2024-04-24": 489.31982421875, "2024-04-25": 487.46099853515625, "2024-04-26": 492.0790710449219, "2024-04-29": 493.8218078613281, "2024-04-30": 485.9991149902344, "2024-05-01": 484.42095947265625, "2024-05-02": 488.95196533203125, "2024-05-03": 495.0126953125, "2024-05-06": 500.12457275390625, "2024-05-07": 500.6764831542969, "2024-05-08": 500.7247314453125, "2024-05-09": 503.6098937988281, "2024-05-10": 504.2586669921875, "2024-05-13": 504.3263854980469, "2024-05-14": 506.64031982421875, "2024-05-15": 512.9141235351562, "2024-05-16": 511.8586730957031, "2024-05-17": 512.5946044921875, "2024-05-20": 513.18505859375, "2024-05-21": 514.4437255859375, "2024-05-22": 512.9624633789062, "2024-05-23": 509.2156982421875, "2024-05-24": 512.5847778320312, "2024-05-28": 512.9429321289062, "2024-05-29": 509.3511047363281, "2024-05-30": 505.9722900390625, "2024-05-31": 510.5807800292969, "2024-06-03": 510.9970397949219, "2024-06-04": 511.5682678222656, "2024-06-05": 517.6482543945312, "2024-06-06": 517.638671875, "2024-06-07": 517.00927734375, "2024-06-10": 518.6068115234375, "2024-06-11": 519.8558349609375, "2024-06-12": 524.12548828125, "2024-06-13": 525.1806640625, "2024-06-14": 525.5003051757812, "2024-06-17": 529.6826171875, "2024-06-18": 531.0284423828125, "2024-06-20": 529.5858154296875, "2024-06-21": 528.8757934570312, "2024-06-24": 527.1565551757812, "2024-06-25": 529.1865844726562, "2024-06-26": 529.84716796875, "2024-06-27": 530.682373046875, "2024-06-28": 528.5940551757812, "2024-07-01": 529.6820068359375, "2024-07-02": 533.24658203125, "2024-07-03": 535.6262817382812, "2024-07-05": 538.7150268554688, "2024-07-08": 539.336669921875, "2024-07-09": 539.8610229492188, "2024-07-10": 545.2032470703125, "2024-07-11": 540.5021362304688, "2024-07-12": 543.9114379882812, "2024-07-15": 545.4071044921875, "2024-07-16": 548.6414794921875, "2024-07-17": 540.948974609375, "2024-07-18": 536.791748046875, "2024-07-19": 533.2271118164062, "2024-07-22": 538.7246704101562, "2024-07-23": 537.8795776367188, "2024-07-24": 525.68994140625, "2024-07-25": 522.9508666992188, "2024-07-26": 528.8077392578125, "2024-07-29": 529.11865234375, "2024-07-30": 526.4378662109375, "2024-07-31": 534.9949951171875, "2024-08-01": 527.4188842773438, "2024-08-02": 517.5991821289062, "2024-08-05": 502.5247802734375, "2024-08-06": 507.1578369140625, "2024-08-07": 503.7679443359375, "2024-08-08": 515.4136962890625, "2024-08-09": 517.6865234375, "2024-08-12": 517.95849609375, "2024-08-13": 526.4766235351562, "2024-08-14": 528.1376342773438, "2024-08-15": 537.1900024414062, "2024-08-16": 538.3944091796875, "2024-08-19": 543.5423583984375, "2024-08-20": 542.6583862304688, "2024-08-21": 544.5232543945312, "2024-08-22": 540.2494506835938, "2024-08-23": 545.9898681640625, "2024-08-26": 544.6883544921875, "2024-08-27": 545.436279296875, "2024-08-28": 542.2698364257812, "2024-08-29": 542.3182983398438, "2024-08-30": 547.495361328125, "2024-09-03": 536.2283935546875, "2024-09-04": 535.1309204101562, "2024-09-05": 533.829345703125, "2024-09-06": 524.8448486328125, "2024-09-09": 530.7212524414062, "2024-09-10": 533.0328979492188, "2024-09-11": 538.501220703125, "2024-09-12": 543.0372314453125, "2024-09-13": 545.8733520507812, "2024-09-16": 546.6795654296875, "2024-09-17": 546.9028930664062, "2024-09-18": 545.28076171875, "2024-09-19": 554.585693359375, "2024-09-20": 553.6271362304688, "2024-09-23": 555.0105590820312, "2024-09-24": 556.5986328125, "2024-09-25": 555.3710327148438, "2024-09-26": 557.5728759765625, "2024-09-27": 556.7642822265625, "2024-09-30": 558.9954223632812, "2024-10-01": 553.9876098632812, "2024-10-02": 554.2213745117188, "2024-10-03": 553.2081909179688, "2024-10-04": 558.2353515625, "2024-10-07": 553.188720703125, "2024-10-08": 558.4204711914062, "2024-10-09": 562.2883911132812, "2024-10-10": 561.3043212890625, "2024-10-11": 564.6655883789062, "2024-10-14": 569.2835693359375, "2024-10-15": 564.8604736328125, "2024-10-16": 567.3154907226562, "2024-10-17": 567.3643188476562, "2024-10-18": 569.546630859375, "2024-10-21": 568.611328125, "2024-10-22": 568.309326171875, "2024-10-23": 563.116455078125, "2024-10-24": 564.3342895507812, "2024-10-25": 564.1394653320312, "2024-10-28": 565.8834228515625, "2024-10-29": 566.7991943359375, "2024-10-30": 565.0844116210938, "2024-10-31": 554.007080078125, "2024-11-01": 556.3453369140625, "2024-11-04": 555.1469116210938, "2024-11-05": 561.8596801757812, "2024-11-06": 575.83056640625, "2024-11-07": 580.2830810546875, "2024-11-08": 582.796630859375, "2024-11-11": 583.3519897460938, "2024-11-12": 581.5398559570312, "2024-11-13": 581.8224487304688, "2024-11-14": 578.0811157226562, "2024-11-15": 570.6767578125, "2024-11-18": 573.0150146484375, "2024-11-19": 575.1096801757812, "2024-11-20": 575.3045043945312, "2024-11-21": 578.3928833007812, "2024-11-22": 580.1857299804688, "2024-11-25": 582.1537475585938, "2024-11-26": 585.1934204101562, "2024-11-27": 583.420166015625, "2024-11-29": 587.0444946289062, "2024-12-02": 588.0967407226562, "2024-12-03": 588.369384765625, "2024-12-04": 592.02294921875, "2024-12-05": 591.0487060546875, "2024-12-06": 592.1691284179688, "2024-12-09": 589.1195678710938, "2024-12-10": 587.2880859375, "2024-12-11": 591.828125, "2024-12-12": 588.7786865234375, "2024-12-13": 588.6616821289062, "2024-12-16": 591.17529296875, "2024-12-17": 588.73974609375, "2024-12-18": 571.1931762695312, "2024-12-19": 571.0177612304688, "2024-12-20": 577.8763427734375, "2024-12-23": 581.3367919921875, "2024-12-24": 587.7982788085938, "2024-12-26": 587.8375244140625, "2024-12-27": 581.649658203125, "2024-12-30": 575.0120849609375, "2024-12-31": 572.9200439453125, "2025-01-02": 571.512451171875, "2025-01-03": 578.658203125, "2025-01-06": 581.99169921875, "2025-01-07": 575.412841796875, "2025-01-08": 576.2534790039062, "2025-01-10": 567.4555053710938, "2025-01-13": 568.3353881835938, "2025-01-14": 569.1173706054688, "2025-01-15": 579.4696044921875, "2025-01-16": 578.3552856445312, "2025-01-17": 584.1619262695312, "2025-01-21": 589.509033203125, "2025-01-22": 592.8228759765625, "2025-01-23": 596.0585327148438, "2025-01-24": 594.3185424804688, "2025-01-27": 585.9116821289062, "2025-01-28": 590.946044921875, "2025-01-29": 588.296875, "2025-01-30": 591.454345703125, "2025-01-31": 588.306640625, "2025-02-03": 584.34765625, "2025-02-04": 588.2675170898438, "2025-02-05": 590.6527099609375, "2025-02-06": 592.7056274414062, "2025-02-07": 587.2802124023438, "2025-02-10": 591.2685546875, "2025-02-11": 591.7183227539062, "2025-02-12": 589.8120727539062, "2025-02-13": 596.0389404296875, "2025-02-14": 596.009765625, "2025-02-18": 597.7595825195312, "2025-02-19": 599.1671142578125, "2025-02-20": 596.6743774414062, "2025-02-21": 586.4688720703125, "2025-02-24": 583.8001098632812, "2025-02-25": 580.8968505859375, "2025-02-26": 581.1900634765625, "2025-02-27": 571.9131469726562, "2025-02-28": 580.838134765625, "2025-03-03": 570.6619262695312, "2025-03-04": 563.9070434570312, "2025-03-05": 569.9677734375, "2025-03-06": 559.850341796875, "2025-03-07": 562.9880981445312, "2025-03-10": 547.9926147460938, "2025-03-11": 543.437255859375, "2025-03-12": 546.3211059570312, "2025-03-13": 539.0382080078125, "2025-03-14": 550.1725463867188, "2025-03-17": 554.4152221679688, "2025-03-18": 548.4227905273438, "2025-03-19": 554.3956909179688, "2025-03-20": 552.7924194335938, "2025-03-21": 552.9746704101562, "2025-03-24": 562.877685546875, "2025-03-25": 564.2308349609375, "2025-03-26": 557.494873046875, "2025-03-27": 556.0142822265625, "2025-03-28": 544.8170776367188, "2025-03-31": 548.4743041992188, "2025-04-01": 550.0234375, "2025-04-02": 553.5042724609375, "2025-04-03": 526.2271728515625, "2025-04-04": 495.42022705078125, "2025-04-07": 494.53778076171875, "2025-04-08": 486.7919616699219, "2025-04-09": 537.9144897460938, "2025-04-10": 514.3436889648438, "2025-04-11": 523.5209350585938, "2025-04-14": 528.5999755859375, "2025-04-15": 527.1193237304688, "2025-04-16": 515.4024658203125, "2025-04-17": 516.1378173828125, "2025-04-21": 503.8523864746094, "2025-04-22": 516.9616088867188, "2025-04-23": 524.9721069335938, "2025-04-24": 536.0222778320312, "2025-04-25": 539.8950805664062, "2025-04-28": 540.1010131835938, "2025-04-29": 543.5033569335938, "2025-04-30": 543.7189331054688, "2025-05-01": 547.5722045898438, "2025-05-02": 555.700439453125, "2025-05-05": 552.513916015625, "2025-05-06": 547.8958740234375, "2025-05-07": 550.2000122070312, "2025-05-08": 554.0337524414062, "2025-05-09": 553.3276977539062, "2025-05-12": 571.6138305664062, "2025-05-13": 575.3887329101562, "2025-05-14": 576.1240844726562, "2025-05-15": 578.9380493164062, "2025-05-16": 582.6050415039062, "2025-05-19": 583.2423706054688, "2025-05-20": 581.2814331054688, "2025-05-21": 571.4863891601562, "2025-05-22": 571.7119140625, "2025-05-23": 567.8094482421875, "2025-05-27": 579.6146850585938, "2025-05-28": 576.2613525390625, "2025-05-29": 578.5360717773438, "2025-05-30": 577.8889770507812, "2025-06-02": 581.1441650390625, "2025-06-03": 584.4581298828125, "2025-06-04": 584.3013916015625, "2025-06-05": 581.4774780273438, "2025-06-06": 587.44873046875, "2025-06-09": 587.9781494140625, "2025-06-10": 591.311767578125, "2025-06-11": 589.6253662109375, "2025-06-12": 591.9686889648438, "2025-06-13": 585.3504638671875, "2025-06-16": 590.9196166992188, "2025-06-17": 585.8701782226562, "2025-06-18": 585.7818603515625, "2025-06-20": 584.4061279296875, "2025-06-23": 590.1785888671875, "2025-06-24": 596.698486328125, "2025-06-25": 597.0327758789062, "2025-06-26": 601.703857421875, "2025-06-27": 604.6932983398438, "2025-06-30": 607.5844116210938, "2025-07-01": 607.3878173828125, "2025-07-02": 610.141357421875, "2025-07-03": 614.9500732421875, "2025-07-07": 610.367431640625, "2025-07-08": 610.0331420898438, "2025-07-09": 613.6912841796875, "2025-07-10": 615.422119140625, "2025-07-11": 613.2586059570312, "2025-07-14": 614.4287719726562, "2025-07-15": 611.80322265625, "2025-07-16": 613.8486328125, "2025-07-17": 617.6051025390625, "2025-07-18": 617.1528930664062, "2025-07-21": 618.322998046875, "2025-07-22": 618.4115600585938, "2025-07-23": 623.672607421875, "2025-07-24": 623.8792114257812, "2025-07-25": 626.5147094726562, "2025-07-28": 626.3572387695312, "2025-07-29": 624.7052612304688, "2025-07-30": 623.9185180664062, "2025-07-31": 621.578125, "2025-08-01": 611.3901977539062, "2025-08-04": 620.68310546875, "2025-08-05": 617.5363159179688, "2025-08-06": 622.2664794921875, "2025-08-07": 621.7452392578125, "2025-08-08": 626.5933227539062, "2025-08-11": 625.354248046875, "2025-08-12": 632.01171875, "2025-08-13": 634.17529296875, "2025-08-14": 634.2341918945312, "2025-08-15": 632.7493286132812, "2025-08-18": 632.6116943359375, "2025-08-19": 629.1796264648438, "2025-08-20": 627.5078125, "2025-08-21": 624.9903564453125, "2025-08-22": 634.5882568359375, "2025-08-25": 631.79541015625, "2025-08-26": 634.4407348632812, "2025-08-27": 635.8862915039062, "2025-08-28": 638.13818359375, "2025-08-29": 634.3325805664062, "2025-09-02": 629.6319580078125, "2025-09-03": 633.0442504882812, "2025-09-04": 638.3349609375, "2025-09-05": 636.4861450195312, "2025-09-08": 638.0498046875, "2025-09-09": 639.52490234375, "2025-09-10": 641.3736572265625, "2025-09-11": 646.7034912109375, "2025-09-12": 646.4871826171875, "2025-09-15": 649.928955078125, "2025-09-16": 649.0342407226562, "2025-09-17": 648.227783203125, "2025-09-18": 651.2566528320312, "2025-09-19": 654.482177734375, "2025-09-22": 657.5786743164062, "2025-09-23": 653.9990234375, "2025-09-24": 651.918212890625, "2025-09-25": 648.91064453125, "2025-09-26": 652.6282348632812, "2025-09-29": 654.4624633789062, "2025-09-30": 656.927734375, "2025-10-01": 659.166259765625, "2025-10-02": 659.9254760742188, "2025-10-03": 659.9157104492188, "2025-10-06": 662.2822875976562, "2025-10-07": 659.826904296875, "2025-10-08": 663.761474609375, "2025-10-09": 661.8385620117188, "2025-10-10": 643.950439453125, "2025-10-13": 653.831298828125, "2025-10-14": 653.0325927734375, "2025-10-15": 655.9317016601562, "2025-10-16": 651.4647216796875, "2025-10-17": 655.1626586914062, "2025-10-20": 661.9766235351562, "2025-10-21": 661.9666748046875, "2025-10-22": 658.5252075195312, "2025-10-23": 662.4302978515625, "2025-10-24": 667.843994140625, "2025-10-27": 675.7229614257812, "2025-10-28": 677.5177612304688, "2025-10-29": 677.8431396484375, "2025-10-30": 670.3882446289062, "2025-10-31": 672.587158203125, "2025-11-03": 673.8494873046875, "2025-11-04": 665.8618774414062, "2025-11-05": 668.1693725585938, "2025-11-06": 661.0004272460938, "2025-11-07": 661.651123046875, "2025-11-10": 671.975830078125, "2025-11-11": 673.5140991210938, "2025-11-12": 673.8888549804688, "2025-11-13": 662.706298828125, "2025-11-14": 662.5978393554688, "2025-11-17": 656.4248046875, "2025-11-18": 650.9124755859375, "2025-11-19": 653.427001953125, "2025-11-20": 643.4673461914062, "2025-11-21": 649.8770141601562, "2025-11-24": 659.4422607421875, "2025-11-25": 665.6449584960938, "2025-11-26": 670.240234375, "2025-11-28": 673.8987426757812, "2025-12-01": 670.822021484375, "2025-12-02": 672.0645751953125, "2025-12-03": 674.3917846679688, "2025-12-04": 674.8848266601562, "2025-12-05": 676.1668090820312, "2025-12-08": 674.1354370117188, "2025-12-09": 673.5535888671875, "2025-12-10": 678.020751953125, "2025-12-11": 679.5984497070312, "2025-12-12": 672.2913208007812, "2025-12-15": 671.2756958007812, "2025-12-16": 669.4415283203125, "2025-12-17": 662.0752563476562, "2025-12-18": 667.0747680664062, "2025-12-19": 673.1207275390625, "2025-12-22": 677.314208984375, "2025-12-23": 680.4098510742188, "2025-12-24": 682.8032836914062, "2025-12-26": 682.7340698242188, "2025-12-29": 680.3010864257812, "2025-12-30": 679.47021484375, "2025-12-31": 674.4361572265625, "2026-01-02": 675.67236328125, "2026-01-05": 680.1725463867188, "2026-01-06": 684.2175903320312, "2026-01-07": 682.0120849609375, "2026-01-08": 681.9429321289062, "2026-01-09": 686.4528198242188, "2026-01-12": 687.5308227539062, "2026-01-13": 686.1561279296875, "2026-01-14": 682.7835083007812, "2026-01-15": 684.6428833007812, "2026-01-16": 684.0692138671875, "2026-01-20": 670.1437377929688, "2026-01-21": 677.8779296875, "2026-01-22": 681.418701171875, "2026-01-23": 681.6659545898438, "2026-01-26": 685.1275634765625, "2026-01-27": 687.857177734375, "2026-01-28": 687.7879638671875, "2026-01-29": 686.4231567382812, "2026-01-30": 684.3758544921875, "2026-02-02": 687.7780151367188, "2026-02-03": 681.9627075195312, "2026-02-04": 678.6593017578125, "2026-02-05": 670.183349609375, "2026-02-06": 683.0406494140625, "2026-02-09": 686.3341064453125, "2026-02-10": 684.524169921875, "2026-02-11": 684.3660278320312, "2026-02-12": 673.7932739257812, "2026-02-13": 674.26806640625, "2026-02-17": 675.3558959960938, "2026-02-18": 678.7581787109375, "2026-02-19": 676.968017578125, "2026-02-20": 681.86376953125, "2026-02-23": 674.9010620117188, "2026-02-24": 679.8065185546875, "2026-02-25": 685.5429077148438, "2026-02-26": 681.7351684570312, "2026-02-27": 678.4614868164062, "2026-03-02": 678.8472290039062, "2026-03-03": 672.8636474609375, "2026-03-04": 677.6109008789062, "2026-03-05": 673.832763671875, "2026-03-06": 665.0008544921875, "2026-03-09": 670.8262329101562, "2026-03-10": 669.7481079101562, "2026-03-11": 668.9075317382812, "2026-03-12": 658.7501831054688, "2026-03-13": 655.0215454101562, "2026-03-16": 661.6876220703125, "2026-03-17": 663.4282836914062, "2026-03-18": 654.1710205078125, "2026-03-19": 652.558837890625, "2026-03-20": 643.2039794921875, "2026-03-23": 649.9576416015625, "2026-03-24": 647.7758178710938, "2026-03-25": 651.3857421875, "2026-03-26": 639.7528076171875, "2026-03-27": 628.8438110351562, "2026-03-30": 626.7412719726562, "2026-03-31": 644.9593505859375, "2026-04-01": 649.8187866210938, "2026-04-02": 650.4038696289062, "2026-04-06": 653.478271484375, "2026-04-07": 653.7658081054688, "2026-04-08": 670.4169921875, "2026-04-09": 674.2846069335938, "2026-04-10": 673.83837890625, "2026-04-13": 680.4234619140625, "2026-04-14": 688.71435546875, "2026-04-15": 694.1489868164062, "2026-04-16": 695.8546752929688, "2026-04-17": 704.2645874023438, "2026-04-20": 702.856201171875, "2026-04-21": 698.2547607421875, "2026-04-22": 705.3257446289062, "2026-04-23": 702.5885620117188, "2026-04-24": 708.0331420898438, "2026-04-27": 709.2529296875, "2026-04-28": 705.8017578125, "2026-04-29": 705.6926879882812, "2026-04-30": 712.7140502929688, "2026-05-01": 714.6876220703125, "2026-05-04": 712.0694580078125, "2026-05-05": 717.7817993164062, "2026-05-06": 727.758544921875, "2026-05-07": 725.5271606445312, "2026-05-08": 731.5172119140625, "2026-05-11": 733.1832885742188, "2026-05-12": 732.0725708007812, "2026-05-13": 736.1683959960938, "2026-05-14": 741.9799194335938, "2026-05-15": 733.0543823242188, "2026-05-18": 732.5386962890625, "2026-05-19": 727.6593627929688, "2026-05-20": 735.1171875, "2026-05-21": 736.5750122070312, "2026-05-22": 739.4708862304688, "2026-05-26": 744.3799438476562, "2026-05-27": 744.2509765625, "2026-05-28": 748.356689453125, "2026-05-29": 750.2211303710938, "2026-06-01": 752.2640991210938, "2026-06-02": 753.28564453125, "2026-06-03": 747.9996948242188, "2026-06-04": 750.826171875, "2026-06-05": 731.44775390625, "2026-06-08": 733.1039428710938, "2026-06-09": 730.951904296875, "2026-06-10": 719.4280395507812, "2026-06-11": 731.6560668945312, "2026-06-12": 735.613037109375, "2026-06-15": 748.5848388671875, "2026-06-16": 744.1221313476562, "2026-06-17": 734.82958984375, "2026-06-18": 742.4696044921875, "2026-06-22": 740.133056640625, "2026-06-23": 729.3848876953125, "2026-06-24": 729.0468139648438, "2026-06-25": 730.1007690429688, "2026-06-26": 724.8211059570312, "2026-06-29": 736.762451171875, "2026-06-30": 742.49951171875, "2026-07-01": 741.4951782226562, "2026-07-02": 740.5208740234375, "2026-07-06": 746.983642578125, "2026-07-07": 743.4341430664062, "2026-07-08": 741.1373291015625, "2026-07-09": 747.4112548828125, "2026-07-10": 750.6326904296875, "2026-07-13": 744.8857421875, "2026-07-14": 747.530517578125, "2026-07-15": 750.4934692382812, "2026-07-16": 746.4268188476562, "2026-07-17": 739.039306640625, "2026-07-20": 737.8462524414062, "2026-07-21": 744.0008544921875, "2026-07-22": 743.1358032226562, "2026-07-23": 733.9585571289062, "2026-07-24": 734.7042846679688, "2026-07-27": 734.8634033203125, "2026-07-28": 736.6232299804688, "2026-07-29": 725.2884521484375, "2026-07-30": 737.448486328125, "2026-07-31": 742.7579956054688, "2026-08-03": 753.3370971679688, "2026-08-04": 766.9190063476562, "2026-08-05": 765.3877563476562, "2026-08-06": 764.164794921875, "2026-08-07": 768.8379516601562, "2026-08-10": 768.6092529296875, "2026-08-11": 766.1533813476562, "2026-08-12": 768.0723266601562, "2026-08-13": 773.4315185546875, "2026-08-14": 771.9003295898438, "2026-08-17": 768.2513427734375, "2026-08-18": 763.0612182617188, "2026-08-19": 764.6619873046875, "2026-08-20": 758.2388916015625, "2026-08-21": 761.341064453125, "2026-08-24": 759.1038818359375, "2026-08-25": 761.5299682617188, "2026-08-26": 761.698974609375, "2026-08-27": 766.6902465820312, "2026-08-28": 764.9502563476562, "2026-08-31": 762.6634521484375, "2026-09-01": 757.423583984375, "2026-09-02": 760.7842407226562, "2026-09-03": 768.7484741210938, "2026-09-04": 765.7855224609375, "2026-09-08": 761.5797119140625, "2026-09-09": 758.0400390625, "2026-09-10": 753.4962158203125, "2026-09-11": 759.9192504882812, "2026-09-14": 756.5287475585938, "2026-09-15": 753.0587158203125, "2026-09-16": 749.73779296875, "2026-09-17": 758.2388916015625, "2026-09-18": 759.2147216796875, "2026-09-21": 770.986328125, "2026-09-22": 770.8667602539062, "2026-09-23": 765.3148193359375, "2026-09-24": 764.6868896484375, "2026-09-25": 768.8433227539062, "2026-09-28": 763.1220092773438, "2026-09-29": 761.7166137695312, "2026-09-30": 760.1516723632812, "2026-10-01": 761.5072631835938, "2026-10-02": 767.138916015625, "2026-10-05": 772.3120727539062, "2026-10-06": 776.5582275390625, "2026-10-07": 774.6942138671875, "2026-10-08": 771.4149780273438, "2026-10-09": 776.0398559570312, "2026-10-12": 775.5713500976562, "2026-10-13": 775.481689453125, "2026-10-14": 767.0989990234375, "2026-10-15": 769.2818603515625, "2026-10-16": 760.7696533203125, "2026-10-19": 763.9891357421875, "2026-10-20": 766.55078125, "2026-10-21": 770.5776977539062, "2026-10-22": 761.4773559570312, "2026-10-23": 757.5003051757812, "2026-10-26": 762.8827514648438, "2026-10-27": 767.1588134765625, "2026-10-28": 769.8002319335938, "2026-10-29": 766.8598022460938, "2026-10-30": 753.2640991210938, "2026-11-02": 749.6558837890625, "2026-11-03": 751.8985595703125, "2026-11-04": 764.318115234375, "2026-11-05": 730.6179809570312, "2026-11-06": 732.9005126953125, "2026-11-09": 750.2439575195312, "2026-11-10": 747.4829711914062, "2026-11-11": 757.3408203125, "2026-11-12": 754.6596069335938, "2026-11-13": 751.9185180664062, "2026-11-16": 737.54541015625, "2026-11-17": 730.059814453125, "2026-11-18": 727.8270874023438, "2026-11-19": 713.5436401367188, "2026-11-20": 687.5682983398438, "2026-11-23": 719.9427490234375, "2026-11-24": 716.4442138671875, "2026-11-25": 714.3709716796875, "2026-11-27": 725.9531860351562, "2026-11-30": 730.5382080078125, "2026-12-01": 736.6483154296875, "2026-12-02": 736.4589233398438, "2026-12-03": 736.7778930664062, "2026-12-04": 725.7139892578125, "2026-12-07": 718.7965087890625, "2026-12-08": 722.0060424804688, "2026-12-09": 722.394775390625, "2026-12-10": 701.2138061523438, "2026-12-11": 702.9979858398438, "2026-12-14": 695.16357421875, "2026-12-15": 686.3323364257812, "2026-12-16": 693.8877563476562, "2026-12-17": 716.8030395507812, "2026-12-18": 727.3900146484375, "2026-12-21": 731.47998046875, "2026-12-22": 728.7000122070312, "2026-12-23": 734.4400024414062, "2026-12-24": 740.22998046875}};
+    const input    = document.getElementById('bench-input');
+    const btn      = document.getElementById('bench-btn');
+    const clearBtn = document.getElementById('bench-clear');
+    const row      = document.getElementById('bench-row');
+    const cards    = document.getElementById('bench-cards');
+    const label    = document.getElementById('bench-label');
+    if (!input || !btn) return;
+
+    const tileCol = n => n >= 0 ? '#2ca02c' : '#d62728';
+    const tileSgn = n => n >= 0 ? '+' : '';
+    const fmtPct  = n => `<span style="color:${tileCol(n)};font-weight:bold">${tileSgn(n)}${(n*100).toFixed(2)}%</span>`;
+
+    const PERIODS = [
+      ['Today', 1], ['1 Month', 30], ['3 Months', 91],
+      ['6 Months', 182], ['1 Year', 365], ['3 Years', 1095],
+      ['5 Years', 1825], ['Since Inception', 157]
+    ];
+
+    const getPriceAtDaysAgo = (priceMap, daysAgo) => {
+      const target = new Date(); target.setDate(target.getDate() - daysAgo);
+      const tStr = target.toISOString().slice(0,10);
+      const dates = Object.keys(priceMap).sort();
+      const past  = dates.filter(d => d <= tStr);
+      return past.length ? priceMap[past[past.length-1]] : null;
+    };
+
+    const showBench = (ticker, priceMap) => {
+      const dates  = Object.keys(priceMap).sort();
+      const latest = priceMap[dates[dates.length-1]];
+      label.textContent = ticker;
+      cards.innerHTML = PERIODS.map(([name, days]) => {
+        const past = days === 1
+          ? priceMap[dates[dates.length-2]]
+          : getPriceAtDaysAgo(priceMap, days);
+        const val = (past && latest) ? fmtPct((latest - past) / past) : '—';
+        return `<div style="background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:14px 18px;min-width:110px;text-align:center">
+          <div style="font-size:11px;color:#6c757d;margin-bottom:4px">${name}</div>
+          <div style="font-size:18px">${val}</div></div>`;
+      }).join('');
+      row.style.display = 'block';
+      clearBtn.style.display = 'inline-block';
+    };
+
+    const run = () => {
+      const ticker = input.value.trim().toUpperCase();
+      if (!ticker) return;
+      if (BENCH_DATA[ticker]) {
+        showBench(ticker, BENCH_DATA[ticker]);
+      } else {
+        label.textContent = `${ticker}: not available — only SPY and QQQ are pre-loaded`;
+        cards.innerHTML = '';
+        row.style.display = 'block';
+        clearBtn.style.display = 'inline-block';
+      }
+    };
+
+    btn.addEventListener('click', run);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+    clearBtn.addEventListener('click', () => {
+      row.style.display = 'none';
+      input.value = '';
+      clearBtn.style.display = 'none';
+    });
+  })();
+
+  // ── Column hide/show toggles ─────────────────────────────────────────────────
+  (function() {
+    const table   = document.getElementById('holdings-table');
+    const toggles = document.getElementById('col-toggles');
+    if (!table || !toggles) return;
+    const ths = Array.from(table.querySelectorAll('thead th'));
+    const LS_KEY = 'colhide:holdings-table';
+    const hidden = new Set(JSON.parse(localStorage.getItem(LS_KEY) || '[]'));
+
+    const setCol = (col, show) => {
+      table.querySelectorAll('tr').forEach(row => {
+        if (row.cells[col]) row.cells[col].style.display = show ? '' : 'none';
+      });
+    };
+
+    const saveHidden = () => localStorage.setItem(LS_KEY, JSON.stringify([...hidden]));
+
+    ths.forEach((th, i) => {
+      const btn = document.createElement('button');
+      btn.textContent = th.textContent.replace(/[▲▼]/g,'').trim();
+      const isHidden = hidden.has(i);
+      btn.style.cssText = `padding:2px 8px;border-radius:10px;border:1px solid #aaa;cursor:pointer;font-size:11px;background:${isHidden ? '#eee' : '#e3f2fd'};color:${isHidden ? '#999' : '#0d47a1'};text-decoration:${isHidden ? 'line-through' : ''}`;
+      btn.title = 'Click to hide/show column';
+      if (isHidden) setCol(i, false);
+      btn.addEventListener('click', () => {
+        if (hidden.has(i)) {
+          hidden.delete(i);
+          setCol(i, true);
+          btn.style.background = '#e3f2fd';
+          btn.style.color = '#0d47a1';
+          btn.style.textDecoration = '';
+        } else {
+          hidden.add(i);
+          setCol(i, false);
+          btn.style.background = '#eee';
+          btn.style.color = '#999';
+          btn.style.textDecoration = 'line-through';
+        }
+        saveHidden();
+      });
+      toggles.appendChild(btn);
+    });
+  })();
+
+  // Silent price refresh every 60 seconds during market hours — no page reload
+  const isMarketHours = () => {
+    const now = new Date();
+    const et = new Date(now.toLocaleString('en-US', {timeZone:'America/New_York'}));
+    const day = et.getDay();
+    const hour = et.getHours();
+    const min  = et.getMinutes();
+    const mins = hour * 60 + min;
+    return day >= 1 && day <= 5 && mins >= 570 && mins < 960; // 9:30–4:00
+  };
+  if (isMarketHours()) {
+    // background auto-refresh disabled — prices update on hard refresh only
+  }
+})();
+
+// ── Equity curve: $100k invested at inception, actual shares × prices ─────────
+(function() {
+  const portCurve = {"2026-07-22": 100000.0, "2026-07-23": 99316.22, "2026-07-24": 100449.9, "2026-07-27": 101642.08, "2026-07-28": 102479.55, "2026-07-29": 102125.48, "2026-07-30": 103775.52, "2026-07-31": 103293.5, "2026-08-03": 104217.37, "2026-08-04": 106094.93, "2026-08-05": 107376.17, "2026-08-06": 106638.21, "2026-08-07": 107964.76, "2026-08-10": 108677.11, "2026-08-11": 108476.45, "2026-08-12": 108840.71, "2026-08-13": 109027.02, "2026-08-14": 109510.98, "2026-08-17": 109358.59, "2026-08-18": 108976.63, "2026-08-19": 110207.88, "2026-08-20": 109273.27, "2026-08-21": 111034.89, "2026-08-24": 111080.29, "2026-08-25": 111050.84, "2026-08-26": 111960.02, "2026-08-27": 110722.37, "2026-08-28": 109566.87, "2026-08-31": 108364.14, "2026-09-01": 107739.82, "2026-09-02": 109358.32, "2026-09-03": 110597.43, "2026-09-04": 110037.02, "2026-09-08": 108211.22, "2026-09-09": 107236.5, "2026-09-10": 106149.99, "2026-09-11": 107514.47, "2026-09-14": 107032.58, "2026-09-15": 106747.24, "2026-09-16": 106411.88, "2026-09-17": 107132.56, "2026-09-18": 106774.91, "2026-09-21": 106048.16, "2026-09-22": 106504.7, "2026-09-23": 104925.85, "2026-09-24": 104162.61, "2026-09-25": 105387.1, "2026-09-28": 104688.23, "2026-09-29": 104684.01, "2026-09-30": 104049.06, "2026-10-01": 104375.13, "2026-10-02": 105645.62, "2026-10-05": 104316.38, "2026-10-06": 105226.31, "2026-10-07": 104395.48, "2026-10-08": 105273.82, "2026-10-09": 104778.49, "2026-10-12": 104684.45, "2026-10-13": 104739.24, "2026-10-14": 104653.82, "2026-10-15": 107058.21, "2026-10-16": 106438.67, "2026-10-19": 105759.17, "2026-10-20": 107923.03, "2026-10-21": 108481.23, "2026-10-22": 110384.78, "2026-10-23": 109010.37, "2026-10-26": 109878.87, "2026-10-27": 110537.25, "2026-10-28": 110058.92, "2026-10-29": 111517.24, "2026-10-30": 109174.34, "2026-11-02": 109802.04, "2026-11-03": 108873.7, "2026-11-04": 115514.25, "2026-11-05": 112893.49, "2026-11-06": 112569.34, "2026-11-09": 116122.31, "2026-11-10": 115543.46, "2026-11-11": 115894.26, "2026-11-12": 113972.18, "2026-11-13": 114271.56, "2026-11-16": 113830.2, "2026-11-17": 111590.83, "2026-11-18": 110665.2, "2026-11-19": 108054.8, "2026-11-20": 106271.15, "2026-11-23": 109431.78, "2026-11-24": 109799.47, "2026-11-25": 110782.61, "2026-11-27": 112590.85, "2026-11-30": 112039.62, "2026-12-01": 112786.26, "2026-12-02": 112695.97, "2026-12-03": 112850.94, "2026-12-04": 114142.87, "2026-12-07": 113485.04, "2026-12-08": 112047.41, "2026-12-09": 112553.84, "2026-12-10": 108330.9, "2026-12-11": 106981.04, "2026-12-14": 104076.65, "2026-12-15": 102573.31, "2026-12-16": 103237.46, "2026-12-17": 104925.65, "2026-12-18": 107043.49, "2026-12-21": 106779.39, "2026-12-22": 107400.74, "2026-12-23": 108139.03, "2026-12-24": 109053.7};
+  const spyCurve  = {"2026-07-22": 100000.0, "2026-07-23": 98765.06, "2026-07-24": 98865.41, "2026-07-27": 98886.83, "2026-07-28": 99123.64, "2026-07-29": 97598.37, "2026-07-30": 99234.69, "2026-07-31": 99949.16, "2026-08-03": 101372.74, "2026-08-04": 103200.38, "2026-08-05": 102994.33, "2026-08-06": 102829.76, "2026-08-07": 103458.61, "2026-08-10": 103427.83, "2026-08-11": 103097.36, "2026-08-12": 103355.58, "2026-08-13": 104076.74, "2026-08-14": 103870.7, "2026-08-17": 103379.67, "2026-08-18": 102681.26, "2026-08-19": 102896.67, "2026-08-20": 102032.35, "2026-08-21": 102449.79, "2026-08-24": 102148.74, "2026-08-25": 102475.21, "2026-08-26": 102497.95, "2026-08-27": 103169.6, "2026-08-28": 102935.46, "2026-08-31": 102627.74, "2026-09-01": 101922.63, "2026-09-02": 102374.86, "2026-09-03": 103446.57, "2026-09-04": 103047.86, "2026-09-08": 102481.9, "2026-09-09": 102005.59, "2026-09-10": 101394.15, "2026-09-11": 102258.46, "2026-09-14": 101802.22, "2026-09-15": 101335.28, "2026-09-16": 100888.4, "2026-09-17": 102032.35, "2026-09-18": 102163.66, "2026-09-21": 103747.7, "2026-09-22": 103731.61, "2026-09-23": 102984.52, "2026-09-24": 102900.02, "2026-09-25": 103459.33, "2026-09-28": 102689.44, "2026-09-29": 102500.33, "2026-09-30": 102289.74, "2026-10-01": 102472.15, "2026-10-02": 103229.98, "2026-10-05": 103926.1, "2026-10-06": 104497.49, "2026-10-07": 104246.65, "2026-10-08": 103805.38, "2026-10-09": 104427.73, "2026-10-12": 104364.69, "2026-10-13": 104352.62, "2026-10-14": 103224.61, "2026-10-15": 103518.34, "2026-10-16": 102372.9, "2026-10-19": 102806.13, "2026-10-20": 103150.83, "2026-10-21": 103692.72, "2026-10-22": 102468.13, "2026-10-23": 101932.96, "2026-10-26": 102657.25, "2026-10-27": 103232.65, "2026-10-28": 103588.1, "2026-10-29": 103192.42, "2026-10-30": 101362.91, "2026-11-02": 100877.37, "2026-11-03": 101179.16, "2026-11-04": 102850.4, "2026-11-05": 98315.54, "2026-11-06": 98622.69, "2026-11-09": 100956.51, "2026-11-10": 100584.98, "2026-11-11": 101911.5, "2026-11-12": 101550.7, "2026-11-13": 101181.85, "2026-11-16": 99247.73, "2026-11-17": 98240.43, "2026-11-18": 97939.98, "2026-11-19": 96017.93, "2026-11-20": 92522.56, "2026-11-23": 96879.03, "2026-11-24": 96408.25, "2026-11-25": 96129.26, "2026-11-27": 97687.82, "2026-11-30": 98304.81, "2026-12-01": 99127.01, "2026-12-02": 99101.53, "2026-12-03": 99144.45, "2026-12-04": 97655.64, "2026-12-07": 96724.79, "2026-12-08": 97156.68, "2026-12-09": 97208.99, "2026-12-10": 94358.77, "2026-12-11": 94598.86, "2026-12-14": 93544.62, "2026-12-15": 92356.25, "2026-12-16": 93372.94, "2026-12-17": 96456.53, "2026-12-18": 97881.17, "2026-12-21": 98431.54, "2026-12-22": 98057.45, "2026-12-23": 98829.85, "2026-12-24": 99608.98};
+  const dates = Object.keys(portCurve).sort();
+  if (dates.length < 2) return;
+  const canvas = document.getElementById('nav-chart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || 800;
+  const H = 140;
+  canvas.width  = W;
+  canvas.height = H;
+
+  const vals    = dates.map(d => portCurve[d]);
+  const spyVals = dates.map(d => spyCurve[d] || null);
+  const hasSpy  = spyVals.some(v => v != null);
+
+  const allV = [...vals, ...(hasSpy ? spyVals.filter(v => v != null) : [])];
+  const minV = Math.min(...allV), maxV = Math.max(...allV);
+  const range = maxV - minV || 1;
+  const pad = 20;
+  const N = vals.length;
+  const toX = i => pad + (i / (N - 1 || 1)) * (W - 2 * pad);
+  const toY = v => H - pad - ((v - minV) / range) * (H - 2 * pad);
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Drawdown shading (red area between running peak and current value)
+  const peaks = vals.map((v, i) => Math.max(...vals.slice(0, i+1)));
+  ctx.beginPath();
+  ctx.moveTo(toX(0), toY(peaks[0]));
+  peaks.forEach((p, i) => { if (i > 0) ctx.lineTo(toX(i), toY(p)); });
+  for (let i = N - 1; i >= 0; i--) { ctx.lineTo(toX(i), toY(vals[i])); }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(198, 40, 40, 0.12)';
+  ctx.fill();
+
+  // SPY line (grey dashed)
+  if (hasSpy) {
+    ctx.strokeStyle = '#9e9e9e';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    let moved = false;
+    spyVals.forEach((v, i) => {
+      if (v == null) return;
+      if (!moved) { ctx.moveTo(toX(i), toY(v)); moved = true; }
+      else ctx.lineTo(toX(i), toY(v));
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Portfolio line
+  ctx.strokeStyle = '#1a237e';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  vals.forEach((v, i) => i === 0 ? ctx.moveTo(toX(i), toY(v)) : ctx.lineTo(toX(i), toY(v)));
+  ctx.stroke();
+
+  // Fill under portfolio
+  ctx.lineTo(toX(N - 1), H - pad); ctx.lineTo(toX(0), H - pad); ctx.closePath();
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, 'rgba(26,35,126,0.12)'); grad.addColorStop(1, 'rgba(26,35,126,0)');
+  ctx.fillStyle = grad; ctx.fill();
+
+  // Date labels
+  ctx.font = '11px sans-serif'; ctx.fillStyle = '#666';
+  ctx.fillText(dates[0], pad, H - 4);
+  const last = dates[N - 1];
+  ctx.fillText(last, W - pad - ctx.measureText(last).width, H - 4);
+
+  // End value labels
+  const lastPort = vals[N-1];
+  const lastPortStr = '$' + lastPort.toLocaleString('en-US', {maximumFractionDigits:0});
+  ctx.fillStyle = lastPort >= 100000 ? '#2e7d32' : '#c62828';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.fillText(lastPortStr, toX(N-1) - ctx.measureText(lastPortStr).width - 4, toY(lastPort) - 4);
+  if (hasSpy) {
+    const lastSpy = spyVals.filter(v => v != null).slice(-1)[0];
+    const spyStr = 'SPY $' + lastSpy.toLocaleString('en-US', {maximumFractionDigits:0});
+    ctx.fillStyle = '#757575'; ctx.font = '11px sans-serif';
+    ctx.fillText(spyStr, toX(N-1) - ctx.measureText(spyStr).width - 4, toY(lastSpy) + 14);
+  }
+
+  // Legend
+  ctx.font = '11px sans-serif';
+  ctx.fillStyle = '#1a237e'; ctx.fillRect(pad, 6, 18, 3);
+  ctx.fillStyle = '#333'; ctx.fillText('Portfolio ($100k basis)', pad + 22, 12);
+  if (hasSpy) {
+    ctx.strokeStyle = '#9e9e9e'; ctx.setLineDash([4,4]); ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(pad+148,8); ctx.lineTo(pad+166,8); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#333'; ctx.fillText('SPY (buy & hold)', pad+170, 12);
+  }
+})();
+
+// ── Resizable columns ─────────────────────────────────────────────────────────
+(function() {
+  document.querySelectorAll('table[id]').forEach(function(tbl) {
+    var id = tbl.id;
+    var headerRow = tbl.querySelector('thead tr:first-child');
+    if (!headerRow) return;
+    var ths = Array.from(headerRow.querySelectorAll('th'));
+    if (!ths.length) return;
+    var cg = tbl.querySelector('colgroup');
+    if (!cg) {
+      cg = document.createElement('colgroup');
+      tbl.insertBefore(cg, tbl.firstChild);
+      ths.forEach(function() { cg.appendChild(document.createElement('col')); });
+    }
+    var cols = Array.from(cg.querySelectorAll('col'));
+    ths.forEach(function(th, i) {
+      var saved = localStorage.getItem('colw:' + id + ':' + i);
+      if (saved && cols[i]) { cols[i].style.width = saved; }
+    });
+    ths.forEach(function(th, i) {
+      th.style.position = 'relative';
+      if (th.querySelector('.col-resizer')) return;
+      var rz = document.createElement('div');
+      rz.className = 'col-resizer';
+      rz.style.cssText = 'position:absolute;right:0;top:0;width:5px;height:100%;cursor:col-resize;user-select:none;background:transparent;z-index:1';
+      th.appendChild(rz);
+      rz.addEventListener('mousedown', function(e) {
+        e.preventDefault();
+        var startX = e.pageX;
+        var startW = th.offsetWidth;
+        var onMove = function(e) {
+          var w = Math.max(30, startW + e.pageX - startX);
+          if (cols[i]) cols[i].style.width = w + 'px';
+        };
+        var onUp = function(e) {
+          var w = Math.max(30, startW + e.pageX - startX);
+          localStorage.setItem('colw:' + id + ':' + i, w + 'px');
+          document.removeEventListener('mousemove', onMove);
+          document.removeEventListener('mouseup', onUp);
+        };
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+      });
+    });
+  });
+})();
+
+// ── Details state persistence ─────────────────────────────────────────────────
+(function() {
+  document.querySelectorAll('details').forEach(function(el) {
+    var sumEl = el.querySelector('summary');
+    if (!sumEl) return;
+    var key = 'details:' + sumEl.textContent.trim().slice(0, 60);
+    var saved = localStorage.getItem(key);
+    if (saved !== null) { el.open = (saved === 'open'); }
+    el.addEventListener('toggle', function() {
+      localStorage.setItem(key, el.open ? 'open' : 'closed');
+    });
+  });
+})();
+</script>
+</body>
+</html>
