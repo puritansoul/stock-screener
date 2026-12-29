@@ -1,17 +1,6 @@
 {
-  "capital": 82341.38,
-  "open_positions": [
-    {
-      "ticker": "HAS",
-      "side": "long",
-      "entry_date": "2026-12-22",
-      "entry_price": 105.07,
-      "shares": 93,
-      "stop": 95.3952,
-      "cost": 9771.51,
-      "rsi2_entry": 2.72
-    }
-  ],
+  "capital": 92416.07,
+  "open_positions": [],
   "closed_positions": [
     {
       "ticker": "AKAM",
@@ -5878,6 +5867,20 @@
       "exit_price": 105.83999633789062,
       "pnl": 134.83,
       "exit_reason": "RSI(2) reverted (66.4)"
+    },
+    {
+      "ticker": "HAS",
+      "side": "long",
+      "entry_date": "2026-12-22",
+      "entry_price": 105.07,
+      "shares": 93,
+      "stop": 95.3952,
+      "cost": 9771.51,
+      "rsi2_entry": 2.72,
+      "exit_date": "2026-12-29",
+      "exit_price": 108.33000183105469,
+      "pnl": 303.18,
+      "exit_reason": "time exit (7d)"
     }
   ],
   "nav_history": {
@@ -5991,7 +5994,8 @@
     "2026-12-23": 91405.04,
     "2026-12-24": 92126.65,
     "2026-12-25": 92341.67,
-    "2026-12-28": 92341.67
+    "2026-12-28": 92341.67,
+    "2026-12-29": 92416.07
   },
   "inception_date": "2026-07-22",
   "log": [
@@ -13845,288 +13849,307 @@
         "VIX: 15.4  (entries allowed)",
         "Portfolio: $92,342  |  Cash: $82,341  |  Open: 1  |  Exits: 0  |  Entries: 0"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "run_at": "2026-12-29 21:14 UTC",
+      "entries": [],
+      "exits": [
+        {
+          "ticker": "HAS",
+          "side": "long",
+          "exit_price": 108.33000183105469,
+          "pnl": 303.18,
+          "reason": "time exit (7d)"
+        }
+      ],
+      "notes": [
+        "SPY regime: BULL (longs only)",
+        "VIX: 15.5  (entries allowed)",
+        "Portfolio: $92,416  |  Cash: $92,416  |  Open: 0  |  Exits: 1  |  Entries: 0"
+      ]
     }
   ],
   "last_scan": [
     {
       "ticker": "AMT",
       "rsi2": 99.9,
-      "close": 204.29,
-      "sma200": 176.63,
+      "close": 204.34,
+      "sma200": 176.78,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "CAH",
+      "rsi2": 99.7,
+      "close": 279.77,
+      "sma200": 231.89,
       "status": "above SMA200"
     },
     {
       "ticker": "IRM",
       "rsi2": 99.7,
-      "close": 115.56,
-      "sma200": 114.83,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "CAH",
-      "rsi2": 99.5,
-      "close": 278.85,
-      "sma200": 231.58,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "FTNT",
-      "rsi2": 99.5,
-      "close": 202.14,
-      "sma200": 141.8,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "HPE",
-      "rsi2": 99.5,
-      "close": 50.92,
-      "sma200": 45.2,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "KMI",
-      "rsi2": 99.5,
-      "close": 34.06,
-      "sma200": 31.76,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "CCI",
-      "rsi2": 99.4,
-      "close": 91.89,
-      "sma200": 80.14,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "HCA",
-      "rsi2": 99.4,
-      "close": 515.47,
-      "sma200": 437.99,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "HPQ",
-      "rsi2": 99.4,
-      "close": 32.94,
-      "sma200": 26.06,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "FIS",
-      "rsi2": 99.3,
-      "close": 25.01,
-      "sma200": 37.65,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "DOC",
-      "rsi2": 99.3,
-      "close": 20.99,
-      "sma200": 19.2,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "AJG",
-      "rsi2": 99.2,
-      "close": 286.67,
-      "sma200": 240.75,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "F",
-      "rsi2": 99.2,
-      "close": 12.75,
-      "sma200": 12.8,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "INVH",
-      "rsi2": 99.1,
-      "close": 28.29,
-      "sma200": 27.62,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "AIG",
-      "rsi2": 99.0,
-      "close": 77.43,
-      "sma200": 76.26,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "BLK",
-      "rsi2": 99.0,
-      "close": 1142.03,
-      "sma200": 1067.35,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "ESS",
-      "rsi2": 99.0,
-      "close": 282.1,
-      "sma200": 270.43,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "EG",
-      "rsi2": 99.0,
-      "close": 403.25,
-      "sma200": 365.55,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "AMZN",
-      "rsi2": 98.9,
-      "close": 274.21,
-      "sma200": 250.89,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "CBRE",
-      "rsi2": 98.9,
-      "close": 139.8,
-      "sma200": 137.8,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "DVN",
-      "rsi2": 98.9,
-      "close": 43.59,
-      "sma200": 45.49,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "FE",
-      "rsi2": 98.9,
-      "close": 45.8,
-      "sma200": 46.35,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "IQV",
-      "rsi2": 98.9,
-      "close": 276.67,
-      "sma200": 222.3,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "AEP",
-      "rsi2": 98.8,
-      "close": 126.73,
-      "sma200": 126.85,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "AMP",
-      "rsi2": 98.8,
-      "close": 484.98,
-      "sma200": 490.82,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "ACGL",
-      "rsi2": 98.8,
-      "close": 103.32,
-      "sma200": 98.52,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "BRK-B",
-      "rsi2": 98.8,
-      "close": 587.84,
-      "sma200": 511.4,
+      "close": 115.87,
+      "sma200": 114.89,
       "status": "above SMA200"
     },
     {
       "ticker": "FDX",
-      "rsi2": 98.8,
-      "close": 311.5,
-      "sma200": 308.59,
+      "rsi2": 99.6,
+      "close": 315.96,
+      "sma200": 308.76,
       "status": "above SMA200"
     },
     {
-      "ticker": "GPN",
-      "rsi2": 98.8,
-      "close": 90.33,
-      "sma200": 79.81,
-      "status": "above SMA200"
-    },
-    {
-      "ticker": "HAL",
-      "rsi2": 98.8,
-      "close": 31.01,
-      "sma200": 34.93,
+      "ticker": "FIS",
+      "rsi2": 99.6,
+      "close": 25.16,
+      "sma200": 37.54,
       "status": "below SMA200"
     },
     {
-      "ticker": "ISRG",
-      "rsi2": 98.8,
-      "close": 438.28,
-      "sma200": 418.98,
+      "ticker": "FTNT",
+      "rsi2": 99.6,
+      "close": 202.79,
+      "sma200": 142.39,
       "status": "above SMA200"
     },
     {
-      "ticker": "AEE",
-      "rsi2": 98.7,
-      "close": 109.73,
-      "sma200": 107.75,
+      "ticker": "AJG",
+      "rsi2": 99.5,
+      "close": 287.76,
+      "sma200": 241.18,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "EG",
+      "rsi2": 99.4,
+      "close": 405.71,
+      "sma200": 366.0,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "AIG",
+      "rsi2": 99.3,
+      "close": 77.83,
+      "sma200": 76.28,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "CVX",
+      "rsi2": 99.3,
+      "close": 213.21,
+      "sma200": 196.46,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "ACGL",
+      "rsi2": 99.2,
+      "close": 103.71,
+      "sma200": 98.57,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "BRK-B",
+      "rsi2": 99.2,
+      "close": 589.19,
+      "sma200": 511.88,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "FE",
+      "rsi2": 99.2,
+      "close": 45.94,
+      "sma200": 46.33,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "ITW",
+      "rsi2": 99.2,
+      "close": 282.54,
+      "sma200": 269.17,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "CBRE",
+      "rsi2": 99.1,
+      "close": 139.98,
+      "sma200": 137.84,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "COP",
+      "rsi2": 99.1,
+      "close": 137.63,
+      "sma200": 125.35,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "ELV",
+      "rsi2": 99.1,
+      "close": 390.14,
+      "sma200": 381.89,
       "status": "above SMA200"
     },
     {
       "ticker": "EQIX",
-      "rsi2": 98.7,
-      "close": 1072.96,
-      "sma200": 1028.42,
+      "rsi2": 99.1,
+      "close": 1077.65,
+      "sma200": 1029.02,
       "status": "above SMA200"
     },
     {
-      "ticker": "ITW",
+      "ticker": "HAL",
+      "rsi2": 99.1,
+      "close": 31.17,
+      "sma200": 34.91,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "D",
+      "rsi2": 99.0,
+      "close": 67.18,
+      "sma200": 64.55,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "AEP",
+      "rsi2": 98.9,
+      "close": 126.9,
+      "sma200": 126.84,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "AON",
+      "rsi2": 98.9,
+      "close": 330.26,
+      "sma200": 324.66,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "CINF",
+      "rsi2": 98.8,
+      "close": 181.18,
+      "sma200": 170.42,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "CSX",
+      "rsi2": 98.8,
+      "close": 49.82,
+      "sma200": 47.39,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "XOM",
+      "rsi2": 98.8,
+      "close": 161.4,
+      "sma200": 156.14,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "AFL",
       "rsi2": 98.7,
-      "close": 281.11,
+      "close": 116.89,
+      "sma200": 116.94,
+      "status": "below SMA200"
+    },
+    {
+      "ticker": "APA",
+      "rsi2": 98.7,
+      "close": 42.4,
+      "sma200": 40.52,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "LIN",
+      "rsi2": 98.7,
+      "close": 510.27,
+      "sma200": 498.14,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "MRSH",
+      "rsi2": 98.7,
+      "close": 214.74,
+      "sma200": 181.57,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "ABBV",
+      "rsi2": 98.6,
+      "close": 293.21,
+      "sma200": 247.87,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "T",
+      "rsi2": 98.6,
+      "close": 24.48,
+      "sma200": 23.82,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "CB",
+      "rsi2": 98.6,
+      "close": 363.79,
+      "sma200": 341.15,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "GRMN",
+      "rsi2": 98.6,
+      "close": 286.43,
+      "sma200": 263.31,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "AIZ",
+      "rsi2": 98.5,
+      "close": 305.68,
       "sma200": 269.06,
       "status": "above SMA200"
     },
     {
-      "ticker": "D",
-      "rsi2": 98.6,
-      "close": 66.98,
-      "sma200": 64.52,
+      "ticker": "CPT",
+      "rsi2": 98.5,
+      "close": 101.97,
+      "sma200": 101.92,
       "status": "above SMA200"
     },
     {
-      "ticker": "ALL",
+      "ticker": "ICE",
       "rsi2": 98.5,
-      "close": 264.27,
-      "sma200": 237.64,
+      "close": 182.04,
+      "sma200": 155.91,
       "status": "above SMA200"
     },
     {
-      "ticker": "BAX",
+      "ticker": "KHC",
       "rsi2": 98.5,
-      "close": 26.43,
-      "sma200": 22.45,
+      "close": 24.61,
+      "sma200": 23.35,
       "status": "above SMA200"
     },
     {
-      "ticker": "CMI",
-      "rsi2": 98.5,
-      "close": 456.52,
-      "sma200": 572.3,
-      "status": "below SMA200"
-    },
-    {
-      "ticker": "ELV",
-      "rsi2": 98.5,
-      "close": 387.53,
-      "sma200": 381.36,
+      "ticker": "CMS",
+      "rsi2": 98.4,
+      "close": 70.99,
+      "sma200": 70.86,
       "status": "above SMA200"
     },
     {
-      "ticker": "L",
-      "rsi2": 98.5,
-      "close": 106.36,
-      "sma200": 109.44,
-      "status": "below SMA200"
+      "ticker": "GEHC",
+      "rsi2": 98.4,
+      "close": 80.4,
+      "sma200": 70.04,
+      "status": "above SMA200"
+    },
+    {
+      "ticker": "HSY",
+      "rsi2": 98.4,
+      "close": 180.25,
+      "sma200": 178.69,
+      "status": "above SMA200"
     }
   ]
 }
